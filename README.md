@@ -201,6 +201,8 @@ Supply translations for all three labels and the image alternative. `lang` and
 properties read the authored attribute or its default. Set a property to `null`
 or `undefined`, or remove its attribute, to restore that label’s default.
 Empty or whitespace-only labels remain configuration errors, not default requests.
+Properties assigned before registration are applied when the element upgrades
+and connects, overriding the corresponding authored attributes.
 
 Valid label changes are applied in a queued microtask, without replacing the
 controls, closing an open dialog, moving focus, or emitting another `ready`

@@ -149,6 +149,13 @@ export class ImgAltOverlayElement extends BaseElement {
 	}
 
 	connectedCallback() {
+		for (const property of ['buttonLabel', 'dialogLabel', 'closeLabel']) {
+			if (Object.prototype.hasOwnProperty.call(this, property)) {
+				const value = this[property];
+				delete this[property];
+				this[property] = value;
+			}
+		}
 		this._schedule();
 	}
 

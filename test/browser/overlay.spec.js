@@ -38,6 +38,47 @@ test('live labels preserve an open dialog, focus, and native closing behavior', 
 	);
 });
 
+test('replays labels assigned before registration and keeps later assignments reflected', async ({
+	page,
+}) => {
+	await page.evaluate(() => {
+		const host = document.createElement('deferred-image-overlay');
+		host.setAttribute('button-label', 'Authored opener');
+		host.setAttribute('close-label', 'Authored closer');
+		const image = document.createElement('img');
+		image.alt = 'A bicycle.';
+		host.append(image);
+		host.buttonLabel = 'Early opener';
+		host.dialogLabel = 'Early heading';
+		host.closeLabel = undefined;
+		document.body.append(host);
+		customElements.define(
+			'deferred-image-overlay',
+			class extends customElements.get('img-alt-overlay') {},
+		);
+	});
+	const host = page.locator('deferred-image-overlay');
+	await expect(host.locator('[data-alt-trigger]')).toHaveText('Early opener');
+	await expect(host.locator('h2')).toHaveText('Early heading');
+	await expect(host.locator('[data-alt-close]')).toHaveAttribute(
+		'aria-label',
+		'Close',
+	);
+	await expect(host).not.toHaveAttribute('close-label');
+	expect(
+		await host.evaluate((element) =>
+			['buttonLabel', 'dialogLabel', 'closeLabel'].some((name) =>
+				Object.hasOwn(element, name),
+			),
+		),
+	).toBe(false);
+	await host.evaluate((element) => {
+		element.buttonLabel = 'Later opener';
+	});
+	await expect(host).toHaveAttribute('button-label', 'Later opener');
+	await expect(host.locator('[data-alt-trigger]')).toHaveText('Later opener');
+});
+
 test('commands open a named non-modal dialog without duplicate opening calls', async ({
 	page,
 }) => {
