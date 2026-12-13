@@ -28,6 +28,36 @@
 				<a href="./index.html">All examples</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 		<main id="main" tabindex="-1">
 			<p
@@ -40,40 +70,47 @@
 				hidden
 			></p>
 
-			<section class="demo-section">
+			<section class="demo-section" id="import-and-register-the-class">
 				<h2>Import and register the class</h2>
 				<p>
 					This pinned URL works after this version is published. If
 					loading fails, the image stays visible and no nonfunctional
 					controls appear.
 				</p>
-				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="javascript"
-						controls="copy"
-						data-label="JavaScript"
-					>
-						<pre
-							aria-label="Import and register the class code 1"
-							tabindex="0"
-						><code><mark>import { ImgAltOverlayElement } from
+				<div
+					class="code-demo-pair"
+					id="import-and-register-the-class-example"
+				>
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="javascript"
+							controls="copy"
+							data-label="JavaScript"
+						>
+							<pre
+								aria-label="Import and register the class code 1"
+								tabindex="0"
+							><code><mark>import { ImgAltOverlayElement } from
   'https://esm.sh/@aarongustafson/img-alt-overlay@1.0.0/img-alt-overlay.js?bundle&amp;target=es2022';</mark>
 
 <mark>customElements.define(
   'img-alt-overlay', ImgAltOverlayElement
 );</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<img-alt-overlay>
-							<img
-								src="./bicycle.svg"
-								width="640"
-								height="360"
-								alt="A red bicycle beside a blue wall, with a basket on its handlebars."
-							/>
-						</img-alt-overlay>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<img-alt-overlay>
+								<img
+									src="./bicycle.svg"
+									width="640"
+									height="360"
+									alt="A red bicycle beside a blue wall, with a basket on its handlebars."
+								/>
+							</img-alt-overlay>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 		</main>

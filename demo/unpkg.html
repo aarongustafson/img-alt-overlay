@@ -28,6 +28,36 @@
 				<a href="./index.html">All examples</a>
 				<a href="./esm.html">esm.sh example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 		<main id="main" tabindex="-1">
 			<p
@@ -40,24 +70,32 @@
 				hidden
 			></p>
 
-			<section class="demo-section">
+			<section
+				class="demo-section"
+				id="load-the-registration-entry-point"
+			>
 				<h2>Load the registration entry point</h2>
 				<p>
 					This URL requires a published package. Failed loading leaves
 					the image usable without adding a dead control. Prefer a
 					pinned version for production.
 				</p>
-				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML"
-					>
-						<pre
-							aria-label="Load the registration entry point code 1"
-							tabindex="0"
-						><code>&lt;script type="module"
+				<div
+					class="code-demo-pair"
+					id="load-the-registration-entry-point-example"
+				>
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								aria-label="Load the registration entry point code 1"
+								tabindex="0"
+							><code>&lt;script type="module"
   src="https://unpkg.com/@aarongustafson/img-alt-overlay@latest/define.js?module"&gt;
 &lt;/script&gt;
 
@@ -65,17 +103,19 @@
   &lt;img src="bicycle.svg" width="640" height="360"
     alt="A red bicycle beside a blue wall."&gt;
 <mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<img-alt-overlay>
-							<img
-								src="./bicycle.svg"
-								width="640"
-								height="360"
-								alt="A red bicycle beside a blue wall."
-							/>
-						</img-alt-overlay>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<img-alt-overlay>
+								<img
+									src="./bicycle.svg"
+									width="640"
+									height="360"
+									alt="A red bicycle beside a blue wall."
+								/>
+							</img-alt-overlay>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 		</main>
