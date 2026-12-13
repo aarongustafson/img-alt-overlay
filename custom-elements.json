@@ -16,24 +16,51 @@
 					"attributes": [
 						{
 							"name": "button-label",
+							"fieldName": "buttonLabel",
 							"description": "Visible and accessible opener label. Must be nonempty.",
 							"type": { "text": "string" },
 							"default": "\"View alt text\""
 						},
 						{
 							"name": "dialog-label",
+							"fieldName": "dialogLabel",
 							"description": "Dialog heading and accessible dialog name. Visually hidden by the default stylesheet. Must be nonempty.",
 							"type": { "text": "string" },
 							"default": "\"Image description\""
 						},
 						{
 							"name": "close-label",
+							"fieldName": "closeLabel",
 							"description": "Dismissal wording for the opener while open and accessible name of the separate icon Close button. Must be nonempty.",
 							"type": { "text": "string" },
 							"default": "\"Close\""
 						}
 					],
 					"members": [
+						{
+							"kind": "field",
+							"name": "buttonLabel",
+							"attribute": "button-label",
+							"type": { "text": "string" },
+							"default": "\"View alt text\"",
+							"description": "Reflected opener label. Null or undefined removes the override. Live changes preserve the controls, open dialog, and focus."
+						},
+						{
+							"kind": "field",
+							"name": "dialogLabel",
+							"attribute": "dialog-label",
+							"type": { "text": "string" },
+							"default": "\"Image description\"",
+							"description": "Reflected dialog heading and name. Null or undefined restores the default; empty or whitespace-only labels remain configuration errors."
+						},
+						{
+							"kind": "field",
+							"name": "closeLabel",
+							"attribute": "close-label",
+							"type": { "text": "string" },
+							"default": "\"Close\"",
+							"description": "Reflected dismissal wording and Close button name. Null or undefined restores the default."
+						},
 						{
 							"kind": "field",
 							"name": "state",

@@ -74,6 +74,9 @@ describe('package contracts', () => {
 			declaration.attributes.map((attribute) => attribute.name),
 		).toEqual(['button-label', 'dialog-label', 'close-label']);
 		expect(declaration.members.map((member) => member.name)).toEqual([
+			'buttonLabel',
+			'dialogLabel',
+			'closeLabel',
 			'state',
 			'refresh',
 		]);

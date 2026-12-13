@@ -22,6 +22,59 @@ afterEach(() => {
 });
 
 describe('image alt dialog', () => {
+	it('reflects label properties and restores defaults without replacing the controls', async () => {
+		const element = await mount();
+		const trigger = element.querySelector('[data-alt-trigger]');
+		const dialog = element.querySelector('dialog');
+		element.buttonLabel = '<b>Read description</b>';
+		element.dialogLabel = 'Photograph description';
+		element.closeLabel = 'Dismiss';
+		await settle();
+		expect(element.getAttribute('button-label')).toBe(
+			'<b>Read description</b>',
+		);
+		expect(trigger.textContent).toBe(element.buttonLabel);
+		expect(dialog.querySelector('h2').textContent).toBe(
+			element.dialogLabel,
+		);
+		expect(
+			dialog.querySelector('[data-alt-close]').getAttribute('aria-label'),
+		).toBe(element.closeLabel);
+		expect(trigger.querySelector('b')).toBeNull();
+		element.buttonLabel = null;
+		element.dialogLabel = undefined;
+		element.closeLabel = null;
+		await settle();
+		expect(element.hasAttribute('button-label')).toBe(false);
+		expect(trigger.textContent).toBe('View alt text');
+		expect(dialog.querySelector('h2').textContent).toBe(
+			'Image description',
+		);
+		expect(
+			dialog.querySelector('[data-alt-close]').getAttribute('aria-label'),
+		).toBe('Close');
+		expect(element.querySelector('dialog')).toBe(dialog);
+	});
+
+	it('relabels an open dialog in place without announcing a new ready state', async () => {
+		const element = await mount();
+		const dialog = element.querySelector('dialog');
+		const trigger = element.querySelector('[data-alt-trigger]');
+		const ready = vi.fn();
+		element.addEventListener('img-alt-overlay:ready', ready);
+		dialog.show();
+		element.setAttribute('button-label', 'Read');
+		element.setAttribute('dialog-label', 'Description');
+		element.setAttribute('close-label', 'Dismiss');
+		await settle();
+		expect(element.querySelector('dialog')).toBe(dialog);
+		expect(dialog.open).toBe(true);
+		expect(trigger.textContent).toBe('Dismiss');
+		expect(dialog.querySelector('h2').textContent).toBe('Description');
+		expect(ready).not.toHaveBeenCalled();
+		expect(element.state).toBe('ready');
+	});
+
 	it('keeps disconnected state when closing an emptied description disconnects the host', async () => {
 		const element = await mount();
 		const dialog = element.querySelector('dialog');

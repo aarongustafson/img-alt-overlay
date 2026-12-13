@@ -1,4 +1,9 @@
 const BaseElement = globalThis.HTMLElement ?? class {};
+const labelDefaults = {
+	'button-label': 'View alt text',
+	'dialog-label': 'Image description',
+	'close-label': 'Close',
+};
 let nextId = 0;
 
 /**
@@ -72,8 +77,9 @@ export class ImgAltOverlayElement extends BaseElement {
 
 	_updateTrigger() {
 		const { trigger, dialog } = this._ui;
-		trigger.textContent =
+		const label =
 			this._labels[dialog.open ? 'close-label' : 'button-label'];
+		if (trigger.textContent !== label) trigger.textContent = label;
 		trigger.setAttribute('aria-expanded', String(dialog.open));
 	}
 
@@ -81,7 +87,75 @@ export class ImgAltOverlayElement extends BaseElement {
 		return this._state;
 	}
 
+	get buttonLabel() {
+		return (
+			this.getAttribute('button-label') ?? labelDefaults['button-label']
+		);
+	}
+
+	set buttonLabel(value) {
+		this._setLabel('button-label', value);
+	}
+
+	get dialogLabel() {
+		return (
+			this.getAttribute('dialog-label') ?? labelDefaults['dialog-label']
+		);
+	}
+
+	set dialogLabel(value) {
+		this._setLabel('dialog-label', value);
+	}
+
+	get closeLabel() {
+		return this.getAttribute('close-label') ?? labelDefaults['close-label'];
+	}
+
+	set closeLabel(value) {
+		this._setLabel('close-label', value);
+	}
+
+	_setLabel(attribute, value) {
+		if (value == null) this.removeAttribute(attribute);
+		else this.setAttribute(attribute, value);
+	}
+
+	_readLabels() {
+		const labels = {};
+		for (const [attribute, fallback] of Object.entries(labelDefaults)) {
+			const value = this.getAttribute(attribute) ?? fallback;
+			if (!value.trim())
+				throw new Error(`${attribute} must not be empty.`);
+			labels[attribute] = value;
+		}
+		return labels;
+	}
+
+	_updateLabels() {
+		try {
+			this._labels = this._readLabels();
+			if (!this._ui) return;
+			const { heading, close } = this._ui;
+			if (heading.textContent !== this._labels['dialog-label'])
+				heading.textContent = this._labels['dialog-label'];
+			if (
+				close.getAttribute('aria-label') !== this._labels['close-label']
+			)
+				close.setAttribute('aria-label', this._labels['close-label']);
+			this._updateTrigger();
+		} catch (error) {
+			this._fail(error);
+		}
+	}
+
 	connectedCallback() {
+		for (const property of ['buttonLabel', 'dialogLabel', 'closeLabel']) {
+			if (Object.prototype.hasOwnProperty.call(this, property)) {
+				const value = this[property];
+				delete this[property];
+				this[property] = value;
+			}
+		}
 		this._schedule();
 	}
 
@@ -98,7 +172,9 @@ export class ImgAltOverlayElement extends BaseElement {
 		this._pending = true;
 		queueMicrotask(() => {
 			this._pending = false;
-			if (this.isConnected) this.refresh();
+			if (!this.isConnected) return;
+			if (this._image) this._updateLabels();
+			else this.refresh();
 		});
 	}
 
@@ -126,17 +202,7 @@ export class ImgAltOverlayElement extends BaseElement {
 					'Place the image link inside img-alt-overlay, not around it; controls cannot be nested in a link, button, or label.',
 				);
 			}
-			this._labels = {};
-			for (const [attribute, fallback] of [
-				['button-label', 'View alt text'],
-				['dialog-label', 'Image description'],
-				['close-label', 'Close'],
-			]) {
-				const value = this.getAttribute(attribute) ?? fallback;
-				if (!value.trim())
-					throw new Error(`${attribute} must not be empty.`);
-				this._labels[attribute] = value;
-			}
+			this._labels = this._readLabels();
 			this._image = images[0];
 			const { MutationObserver } = this.ownerDocument.defaultView;
 			this._observer = new MutationObserver(() => this._sync());
@@ -226,7 +292,7 @@ export class ImgAltOverlayElement extends BaseElement {
 		const container = document.createElement('div');
 		container.setAttribute('data-alt-ui', '');
 		container.append(dialog);
-		this._ui = { dialog, trigger, close, text, container };
+		this._ui = { dialog, trigger, close, text, heading, container };
 		this.append(trigger, container);
 		dialog.addEventListener('close', this._onClose);
 		this.addEventListener('keydown', this._onKeyDown);
