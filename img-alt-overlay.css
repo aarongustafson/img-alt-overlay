@@ -19,6 +19,7 @@ img-alt-overlay img {
 img-alt-overlay [data-alt-trigger],
 img-alt-overlay [data-alt-close] {
 	font: inherit;
+	margin: 0;
 	min-block-size: 2.75rem;
 	cursor: pointer;
 }

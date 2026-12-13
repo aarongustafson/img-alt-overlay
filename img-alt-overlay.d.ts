@@ -12,6 +12,12 @@
  */
 export class ImgAltOverlayElement extends HTMLElement {
 	static readonly observedAttributes: string[];
+	get buttonLabel(): string;
+	set buttonLabel(value: string | null | undefined);
+	get dialogLabel(): string;
+	set dialogLabel(value: string | null | undefined);
+	get closeLabel(): string;
+	set closeLabel(value: string | null | undefined);
 	readonly state: 'idle' | 'inactive' | 'ready' | 'error';
 	/** Reread image structure and labels. Closes any open dialog. */
 	refresh(): void;

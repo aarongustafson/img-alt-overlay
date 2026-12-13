@@ -9,6 +9,76 @@ test.beforeEach(async ({ page }) => {
 	await expect(page.locator('#basic [data-alt-trigger]')).toBeVisible();
 });
 
+test('live labels preserve an open dialog, focus, and native closing behavior', async ({
+	page,
+}) => {
+	await page.locator('#basic [data-alt-trigger]').focus();
+	await page.keyboard.press('Enter');
+	const dialog = page.locator('#basic dialog');
+	const close = dialog.locator('[data-alt-close]');
+	await close.focus();
+	await page.locator('#basic').evaluate((element) => {
+		window.labelDialog = element.querySelector('dialog');
+		element.buttonLabel = 'Read image description';
+		element.setAttribute('dialog-label', 'Photograph description');
+		element.closeLabel = 'Dismiss description';
+	});
+	await expect(dialog).toBeVisible();
+	await expect(close).toBeFocused();
+	await expect(dialog).toHaveAccessibleName('Photograph description');
+	await expect(close).toHaveAccessibleName('Dismiss description');
+	expect(
+		await dialog.evaluate((element) => element === window.labelDialog),
+	).toBe(true);
+	await page.keyboard.press('Escape');
+	await expect(dialog).not.toBeVisible();
+	await expect(page.locator('#basic [data-alt-trigger]')).toBeFocused();
+	await expect(page.locator('#basic [data-alt-trigger]')).toHaveText(
+		'Read image description',
+	);
+});
+
+test('replays labels assigned before registration and keeps later assignments reflected', async ({
+	page,
+}) => {
+	await page.evaluate(() => {
+		const host = document.createElement('deferred-image-overlay');
+		host.setAttribute('button-label', 'Authored opener');
+		host.setAttribute('close-label', 'Authored closer');
+		const image = document.createElement('img');
+		image.alt = 'A bicycle.';
+		host.append(image);
+		host.buttonLabel = 'Early opener';
+		host.dialogLabel = 'Early heading';
+		host.closeLabel = undefined;
+		document.body.append(host);
+		customElements.define(
+			'deferred-image-overlay',
+			class extends customElements.get('img-alt-overlay') {},
+		);
+	});
+	const host = page.locator('deferred-image-overlay');
+	await expect(host.locator('[data-alt-trigger]')).toHaveText('Early opener');
+	await expect(host.locator('h2')).toHaveText('Early heading');
+	await expect(host.locator('[data-alt-close]')).toHaveAttribute(
+		'aria-label',
+		'Close',
+	);
+	await expect(host).not.toHaveAttribute('close-label');
+	expect(
+		await host.evaluate((element) =>
+			['buttonLabel', 'dialogLabel', 'closeLabel'].some((name) =>
+				Object.hasOwn(element, name),
+			),
+		),
+	).toBe(false);
+	await host.evaluate((element) => {
+		element.buttonLabel = 'Later opener';
+	});
+	await expect(host).toHaveAttribute('button-label', 'Later opener');
+	await expect(host.locator('[data-alt-trigger]')).toHaveText('Later opener');
+});
+
 test('commands open a named non-modal dialog without duplicate opening calls', async ({
 	page,
 }) => {

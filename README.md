@@ -19,7 +19,8 @@ while open.
 
 ## Try it
 
-This package is in development and hasn’t been published. From a checkout:
+See the [live demos](https://aarongustafson.github.io/img-alt-overlay/demo/),
+or run them from a checkout:
 
 ```sh
 npm ci
@@ -32,7 +33,11 @@ images, and failed image loading.
 
 ## Load and register
 
-Once published, import the registration entry point:
+Install the package and import the registration entry point:
+
+```sh
+npm install @aarongustafson/img-alt-overlay
+```
 
 ```js
 import '@aarongustafson/img-alt-overlay/define.js';
@@ -167,11 +172,11 @@ There’s no dialog polyfill, popover mode, image enlargement, or remote request
 
 ## Labels and configuration
 
-| Attribute      | Default             | Purpose                                                                                  |
-| -------------- | ------------------- | ---------------------------------------------------------------------------------------- |
-| `button-label` | `View alt text`     | Visible and accessible name of the opener                                                |
-| `dialog-label` | `Image description` | Dialog heading and accessible name; visually hidden by the default stylesheet            |
-| `close-label`  | `Close`             | Dismissal wording for the open-state opener and accessible name of the icon Close button |
+| Attribute      | Property      | Default             | Purpose                                                                                  |
+| -------------- | ------------- | ------------------- | ---------------------------------------------------------------------------------------- |
+| `button-label` | `buttonLabel` | `View alt text`     | Visible and accessible name of the opener                                                |
+| `dialog-label` | `dialogLabel` | `Image description` | Dialog heading and accessible name; visually hidden by the default stylesheet            |
+| `close-label`  | `closeLabel`  | `Close`             | Dismissal wording for the open-state opener and accessible name of the icon Close button |
 
 Authored attributes override defaults. All labels must contain non-whitespace
 text. Labels and alt text are inserted as plain text, never interpreted as HTML.
@@ -192,8 +197,18 @@ There are no separate ARIA-only labels that could diverge from visible wording.
 ```
 
 Supply translations for all three labels and the image alternative. `lang` and
-`dir` inherit normally. Changing a label attribute schedules a refresh, closing
-any open dialog and rebuilding the controls with the new wording.
+`dir` inherit normally. The matching `buttonLabel`, `dialogLabel`, and `closeLabel`
+properties read the authored attribute or its default. Set a property to `null`
+or `undefined`, or remove its attribute, to restore that label’s default.
+Empty or whitespace-only labels remain configuration errors, not default requests.
+Properties assigned before registration are applied when the element upgrades
+and connects, overriding the corresponding authored attributes.
+
+Valid label changes are applied in a queued microtask, without replacing the
+controls, closing an open dialog, moving focus, or emitting another `ready`
+event. The open-state opener uses `closeLabel`; `buttonLabel` appears when it
+closes. Call `refresh()` when changing the image structure; that explicit
+reinitialization still closes the dialog.
 
 ## Updates, lifecycle, and errors
 
