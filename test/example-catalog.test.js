@@ -1,6 +1,42 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
+it('shows one complete unpkg overlay with its declared image asset', () => {
+	const catalog = JSON.parse(readFileSync('examples/catalog.json', 'utf8'));
+	const example = catalog.examples.find(
+		({ id }) => id === 'load-the-registration-entry-point',
+	);
+	const snippet = document.createElement('template');
+	snippet.innerHTML = example.sources.map(({ code }) => code).join('\n');
+	expect(snippet.content.querySelectorAll('img-alt-overlay')).toHaveLength(1);
+	expect(snippet.content.querySelector('img').getAttribute('src')).toBe(
+		'../examples/assets/bicycle.svg',
+	);
+	expect(snippet.content.querySelector('script').getAttribute('src')).toBe(
+		'https://unpkg.com/@aarongustafson/img-alt-overlay@latest/define.js?module',
+	);
+});
+
+it('links to the component CDN demo even when descriptions appear on another site', () => {
+	const catalog = JSON.parse(readFileSync('examples/catalog.json', 'utf8'));
+	const example = catalog.examples.find(
+		({ id }) => id === 'loading-failure-and-long-descriptions',
+	);
+	const description = document.createElement('template');
+	description.innerHTML = example.description;
+	const href = description.content.querySelector('a').getAttribute('href');
+	expect(new URL(href, 'https://storybook.example/iframe.html').href).toBe(
+		'https://aarongustafson.github.io/img-alt-overlay/demo/esm.html',
+	);
+	const native = document.createElement('template');
+	native.innerHTML = readFileSync('demo/index.html', 'utf8');
+	expect(
+		[...native.content.querySelectorAll('a')]
+			.find((link) => link.textContent === 'versioned CDN example')
+			.getAttribute('href'),
+	).toBe(href);
+});
+
 it('publishes the full image walkthrough with responsive assets, translations and useful failure states', () => {
 	const catalog = JSON.parse(readFileSync('examples/catalog.json', 'utf8'));
 	expect(catalog.examples.map(({ id }) => id)).toEqual([

@@ -268,7 +268,7 @@
 		{
 			"id": "loading-failure-and-long-descriptions",
 			"title": "Loading, failure, and long descriptions",
-			"description": "<p id=\"loading-failure-and-long-descriptions-example\">\n\tNothing hides the image while JavaScript loads. Disable JavaScript or block\n\tthe module request to check the native fallback. The component doesn’t fetch\n\timages, change loading hints, or depend on image load. Long descriptions\n\twrap and scroll inside the dialog.\n</p>\n<p>\n\tInvalid configuration emits\n\t<code>img-alt-overlay:error</code> and leaves authored markup alone. See the\n\t<a href=\"./esm.html\">versioned CDN example</a>\n\tfor class-only imports.\n</p>\n",
+			"description": "<p id=\"loading-failure-and-long-descriptions-example\">\n\tNothing hides the image while JavaScript loads. Disable JavaScript or block\n\tthe module request to check the native fallback. The component doesn’t fetch\n\timages, change loading hints, or depend on image load. Long descriptions\n\twrap and scroll inside the dialog.\n</p>\n<p>\n\tInvalid configuration emits\n\t<code>img-alt-overlay:error</code> and leaves authored markup alone. See the\n\t<a href=\"https://aarongustafson.github.io/img-alt-overlay/demo/esm.html\"\n\t\t>versioned CDN example</a\n\t>\n\tfor class-only imports.\n</p>\n",
 			"lang": "en",
 			"dir": "ltr",
 			"labels": {
@@ -338,8 +338,8 @@
 				{
 					"file": "load-the-registration-entry-point/registration.html",
 					"language": "html",
-					"code": "<script\n  type=\"module\"\n  src=\"https://unpkg.com/@aarongustafson/img-alt-overlay@latest/define.js?module\"\n></script>\n\n<img-alt-overlay>\n  <img\n    src=\"bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle beside a blue wall.\"\n  />\n</img-alt-overlay>",
-					"marked": "<mark>&lt;script\n  type=&quot;module&quot;\n  src=&quot;https://unpkg.com/@aarongustafson/img-alt-overlay@latest/define.js?module&quot;\n&gt;&lt;/script&gt;\n\n&lt;img-alt-overlay&gt;\n  &lt;img\n    src=&quot;bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle beside a blue wall.&quot;\n  /&gt;\n&lt;/img-alt-overlay&gt;</mark>"
+					"code": "<script\n  type=\"module\"\n  src=\"https://unpkg.com/@aarongustafson/img-alt-overlay@latest/define.js?module\"\n></script>",
+					"marked": "<mark>&lt;script\n  type=&quot;module&quot;\n  src=&quot;https://unpkg.com/@aarongustafson/img-alt-overlay@latest/define.js?module&quot;\n&gt;&lt;/script&gt;</mark>"
 				},
 				{
 					"file": "load-the-registration-entry-point/live.html",
