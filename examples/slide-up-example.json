@@ -1,0 +1,26 @@
+{
+	"id": "slide-up-example",
+	"title": "Slide in from block end with CSS",
+	"description": "slide-up-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Theme the overlay code 8",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "slide-up-example/live.html",
+		"styles": ["slide-up-example/styles.css"]
+	},
+	"sources": [
+		{
+			"file": "slide-up-example/styles.css",
+			"language": "css",
+			"highlight": ["L1-L52"]
+		},
+		{
+			"file": "slide-up-example/live.html",
+			"language": "html"
+		}
+	]
+}

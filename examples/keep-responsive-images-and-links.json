@@ -1,0 +1,20 @@
+{
+	"id": "keep-responsive-images-and-links",
+	"title": "Keep responsive images and links",
+	"description": "keep-responsive-images-and-links/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Keep responsive images and links code 4",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "keep-responsive-images-and-links/live.html"
+	},
+	"sources": [
+		{
+			"file": "keep-responsive-images-and-links/live.html",
+			"language": "html"
+		}
+	]
+}

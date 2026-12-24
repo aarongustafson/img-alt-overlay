@@ -1,0 +1,9 @@
+.demo figure,
+.component-story figure {
+	margin: 0;
+}
+
+.demo figcaption,
+.component-story figcaption {
+	margin-block-start: 0.5rem;
+}

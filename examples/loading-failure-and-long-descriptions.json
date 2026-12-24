@@ -1,0 +1,20 @@
+{
+	"id": "loading-failure-and-long-descriptions",
+	"title": "Loading, failure, and long descriptions",
+	"description": "loading-failure-and-long-descriptions/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Loading, failure, and long descriptions code 10",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "loading-failure-and-long-descriptions/live.html"
+	},
+	"sources": [
+		{
+			"file": "loading-failure-and-long-descriptions/live.html",
+			"language": "html"
+		}
+	]
+}

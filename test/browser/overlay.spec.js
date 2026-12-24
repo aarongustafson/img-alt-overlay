@@ -165,7 +165,7 @@ test('preserves links, responsive picture markup, and empty-alt behavior', async
 	expect(await page.locator('#linked picture source').count()).toBe(1);
 	await expect(page.locator('#linked a')).toHaveAttribute(
 		'href',
-		'./bicycle.svg',
+		'../examples/assets/bicycle.svg',
 	);
 	await expect(page.locator('#decorative button')).toHaveCount(0);
 	await expect(page.locator('#missing button')).toHaveCount(0);
@@ -246,7 +246,7 @@ test('the layout layer does not intercept clicks on a linked image', async ({
 	const image = page.locator('#linked img');
 	const box = await image.boundingBox();
 	await image.click({ position: { x: box.width / 2, y: box.height / 2 } });
-	await expect(page).toHaveURL(/\/demo\/bicycle\.svg$/);
+	await expect(page).toHaveURL(/\/examples\/assets\/bicycle\.svg$/);
 });
 
 test('no JavaScript and failed modules preserve visible images without dead controls', async ({
@@ -272,7 +272,7 @@ test('failed module fetch leaves native images and links usable', async ({
 	await expect(page.locator('img-alt-overlay button')).toHaveCount(0);
 	await expect(page.locator('#linked a')).toHaveAttribute(
 		'href',
-		'./bicycle.svg',
+		'../examples/assets/bicycle.svg',
 	);
 });
 

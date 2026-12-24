@@ -1,10 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import {
-	copyFileSync,
+	cpSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
 	rmSync,
+	symlinkSync,
 	writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -56,7 +57,7 @@ describe('package contracts', () => {
 			),
 		)[0];
 		expect(packed.files.map((file) => file.path).sort()).toEqual(
-			[...pkg.files, 'package.json'].sort(),
+			[...pkg.files, 'package.json', 'examples/README.md'].sort(),
 		);
 		expect(pkg.exports['./img-alt-overlay.css']).toBe(
 			'./img-alt-overlay.css',
@@ -124,7 +125,7 @@ describe('package contracts', () => {
 describe('starter publishing automation', () => {
 	it('preserves release scripts, workflows, and versioned CDN imports', () => {
 		expect(pkg.scripts.version).toBe(
-			'node scripts/update-demo-versions.js && git add demo/esm.html',
+			'node scripts/update-demo-versions.js && npm run examples:build -- --stage && git add examples/esm/registration.html',
 		);
 		expect(pkg.scripts.postversion).toBe('git push --follow-tags');
 		expect(readFileSync('demo/esm.html', 'utf8')).toContain(
@@ -141,9 +142,20 @@ describe('starter publishing automation', () => {
 			const root = join(temporary, 'component');
 			mkdirSync(join(root, 'scripts'), { recursive: true });
 			mkdirSync(join(root, 'demo'));
-			copyFileSync(
-				resolve('scripts/update-demo-versions.js'),
-				join(root, 'scripts/update-demo-versions.js'),
+			const index = JSON.parse(
+				readFileSync('examples/index.json', 'utf8'),
+			);
+			for (const path of [
+				'scripts',
+				'examples',
+				'demo',
+				...index.publicFiles,
+			])
+				cpSync(resolve(path), join(root, path), { recursive: true });
+			symlinkSync(
+				resolve('node_modules'),
+				join(root, 'node_modules'),
+				'dir',
 			);
 			writeFileSync(
 				join(root, 'package.json'),
@@ -152,12 +164,12 @@ describe('starter publishing automation', () => {
 					version: '0.0.1',
 					type: 'module',
 					scripts: {
+						'examples:build': pkg.scripts['examples:build'],
 						version: pkg.scripts.version,
 						postversion: pkg.scripts.postversion,
 					},
 				}),
 			);
-			copyFileSync(resolve('demo/esm.html'), join(root, 'demo/esm.html'));
 			const git = (...args) =>
 				execFileSync('git', args, {
 					cwd: root,
@@ -192,6 +204,16 @@ describe('starter publishing automation', () => {
 			);
 			expect(git('show', 'HEAD:demo/esm.html')).toContain(
 				`${pkg.name}@0.1.0/img-alt-overlay.js`,
+			);
+			expect(
+				git('show', 'HEAD:examples/esm/registration.html'),
+			).toContain(`${pkg.name}@0.1.0/img-alt-overlay.js`);
+			expect(
+				JSON.parse(git('show', 'HEAD:examples/catalog.json')).component
+					.version,
+			).toBe('0.1.0');
+			expect(git('show', 'HEAD:examples/assets/bicycle.svg')).toBe(
+				readFileSync('examples/media/bicycle.svg', 'utf8').trimEnd(),
 			);
 			expect(git('status', '--porcelain')).toBe('');
 			expect(

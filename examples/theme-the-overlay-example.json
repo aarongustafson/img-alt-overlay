@@ -1,0 +1,26 @@
+{
+	"id": "theme-the-overlay-example",
+	"title": "Theme the overlay",
+	"description": "theme-the-overlay-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Theme the overlay code 5",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "theme-the-overlay-example/live.html",
+		"styles": ["theme-the-overlay-example/styles.css"]
+	},
+	"sources": [
+		{
+			"file": "theme-the-overlay-example/styles.css",
+			"language": "css",
+			"highlight": ["L1-L7"]
+		},
+		{
+			"file": "theme-the-overlay-example/live.html",
+			"language": "html"
+		}
+	]
+}

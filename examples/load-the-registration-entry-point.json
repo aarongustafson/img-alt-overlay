@@ -1,0 +1,25 @@
+{
+	"id": "load-the-registration-entry-point",
+	"title": "Load the registration entry point",
+	"description": "load-the-registration-entry-point/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Load the registration entry point code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "load-the-registration-entry-point/live.html"
+	},
+	"storybook": false,
+	"sources": [
+		{
+			"file": "load-the-registration-entry-point/registration.html",
+			"language": "html"
+		},
+		{
+			"file": "load-the-registration-entry-point/live.html",
+			"language": "html"
+		}
+	]
+}

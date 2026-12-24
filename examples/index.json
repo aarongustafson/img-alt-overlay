@@ -1,0 +1,100 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/img-alt-overlay",
+	"component": {
+		"package": "@aarongustafson/img-alt-overlay",
+		"tagName": "img-alt-overlay",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"img-alt-overlay.js",
+		"img-alt-overlay.css",
+		"custom-elements.json"
+	],
+	"styles": [
+		"../img-alt-overlay.css",
+		"styles.css",
+		"theme-the-overlay-example/styles.css",
+		"inset-example/styles.css",
+		"site-style-example/styles.css",
+		"slide-up-example/styles.css"
+	],
+	"assets": [
+		{
+			"file": "media/bicycle.svg",
+			"output": "examples/assets/bicycle.svg"
+		}
+	],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "img-alt-overlay demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index-introduction.html",
+			"notice": "index-notice.html",
+			"registration": "index/registration.html",
+			"sections": [
+				{
+					"example": "start-with-an-image.json"
+				},
+				{
+					"id": "translate-the-controls",
+					"title": "Translate the controls",
+					"description": "translate-the-controls.html",
+					"examples": [
+						"translate-the-controls-fr-example.json",
+						"translate-the-controls-ar-example.json"
+					]
+				},
+				{
+					"example": "keep-responsive-images-and-links.json"
+				},
+				{
+					"id": "theme-the-overlay",
+					"title": "Theme the overlay",
+					"description": "theme-the-overlay.html",
+					"examples": [
+						"theme-the-overlay-example.json",
+						"inset-example.json",
+						"site-style-example.json",
+						"slide-up-example.json"
+					]
+				},
+				{
+					"example": "leave-decorative-images-alone.json"
+				},
+				{
+					"example": "loading-failure-and-long-descriptions.json"
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "img-alt-overlay via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm-introduction.html",
+			"notice": "esm-notice.html",
+			"registration": "esm/registration.html",
+			"sections": [
+				{
+					"example": "import-and-register-the-class.json"
+				}
+			]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "img-alt-overlay via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "unpkg-introduction.html",
+			"notice": "unpkg-notice.html",
+			"registration": "unpkg/registration.html",
+			"sections": [
+				{
+					"example": "load-the-registration-entry-point.json"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,360 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/img-alt-overlay",
+	"component": {
+		"package": "@aarongustafson/img-alt-overlay",
+		"tagName": "img-alt-overlay",
+		"registrationExport": "./define.js",
+		"version": "1.1.0"
+	},
+	"styles": "img-alt-overlay {\n\tdisplay: inline-block;\n\tposition: relative;\n\tmax-inline-size: 100%;\n\tvertical-align: top;\n}\n\nimg-alt-overlay[hidden],\nimg-alt-overlay [hidden] {\n\tdisplay: none;\n}\n\nimg-alt-overlay img {\n\tdisplay: block;\n\tmax-inline-size: 100%;\n\tblock-size: auto;\n}\n\nimg-alt-overlay [data-alt-trigger],\nimg-alt-overlay [data-alt-close] {\n\tfont: inherit;\n\tmargin: 0;\n\tmin-block-size: 2.75rem;\n\tcursor: pointer;\n}\n\nimg-alt-overlay [data-alt-trigger] {\n\tcolor: var(--img-alt-button-color, #fff);\n\tbackground: var(--img-alt-button-background, #111);\n\tborder: 2px solid currentColor;\n\tborder-radius: 0.25rem;\n\tpadding: 0.5rem 0.75rem;\n}\n\nimg-alt-overlay [data-alt-trigger] {\n\tposition: absolute;\n\tinset-block-start: var(--img-alt-button-inset-block-start, 0.5rem);\n\tinset-block-end: var(--img-alt-button-inset-block-end, auto);\n\tinset-inline-start: var(--img-alt-button-inset-inline-start, auto);\n\tinset-inline-end: var(--img-alt-button-inset-inline-end, 0.5rem);\n\tz-index: 1;\n}\n\nimg-alt-overlay [data-alt-ui] {\n\tposition: absolute;\n\tinset-block-start: var(--img-alt-overlay-inset-block-start, 3.75rem);\n\tinset-block-end: var(--img-alt-overlay-inset-block-end, 0.5rem);\n\tinset-inline-start: var(--img-alt-overlay-inset-inline-start, 0.5rem);\n\tinset-inline-end: var(--img-alt-overlay-inset-inline-end, 0.5rem);\n\tmax-inline-size: 100%;\n\tmax-block-size: 100%;\n\tdisplay: flex;\n\tflex-direction: column;\n\tpointer-events: none;\n}\n\nimg-alt-overlay [data-alt-ui] > * {\n\tpointer-events: auto;\n}\n\nimg-alt-overlay [data-alt-dialog] {\n\tposition: relative;\n\tflex: 0 1 auto;\n\tmargin: auto 0;\n\tbox-sizing: border-box;\n\tinline-size: 100%;\n\tmax-inline-size: 100%;\n\tmax-block-size: 100%;\n\tmin-block-size: min(\n\t\tmax(var(--img-alt-dialog-min-block-size, 30%), 4rem),\n\t\t100%\n\t);\n\toverflow: auto;\n\toverscroll-behavior: contain;\n\tcolor: var(--img-alt-dialog-color, CanvasText);\n\tbackground: var(--img-alt-dialog-background, Canvas);\n\tborder: 2px solid currentColor;\n\tborder-radius: 0.5rem;\n\tpadding: 0.75rem 3.75rem;\n\toverflow-wrap: anywhere;\n\ttext-align: start;\n}\n\nimg-alt-overlay [data-alt-dialog][open] {\n\tdisplay: flex;\n\tflex-direction: column;\n\talign-items: center;\n\tjustify-content: safe center;\n}\n\nimg-alt-overlay [data-alt-text] {\n\tflex: 0 0 auto;\n\tmax-inline-size: 100%;\n\twhite-space: pre-wrap;\n\tmargin: 0;\n\ttext-align: center;\n\toutline: none;\n}\n\nimg-alt-overlay [data-alt-close] {\n\tposition: absolute;\n\tinset-block-start: 0.5rem;\n\tinset-inline-end: 0.5rem;\n\tdisplay: grid;\n\tplace-items: center;\n\tinline-size: 2.75rem;\n\tblock-size: 2.75rem;\n\tmargin: 0;\n\tpadding: 0;\n\tborder: 0;\n\tbackground: transparent;\n\tcolor: inherit;\n\tfont-size: 1.25em;\n\tline-height: 1;\n}\n\n/* Keep a focused control stable if Safari blurs it during pointer activation. */\nimg-alt-overlay [data-alt-dialog] h2,\nimg-alt-overlay [data-alt-close]:not(:focus, :active) {\n\tposition: absolute;\n\tinline-size: 1px;\n\tblock-size: 1px;\n\tmin-block-size: 0;\n\tmargin: -1px;\n\tpadding: 0;\n\tborder: 0;\n\toverflow: hidden;\n\tclip-path: inset(50%);\n\twhite-space: nowrap;\n}\n\nimg-alt-overlay button:focus-visible {\n\toutline: 3px solid var(--img-alt-focus-color, Highlight);\n\toutline-offset: 3px;\n}\n\n.demo figure,\n.component-story figure {\n\tmargin: 0;\n}\n\n.demo figcaption,\n.component-story figcaption {\n\tmargin-block-start: 0.5rem;\n}\n\nimg-alt-overlay.bright {\n\t--img-alt-dialog-min-block-size: 45%;\n\t--img-alt-button-background: #fff;\n\t--img-alt-button-color: #132d46;\n\t--img-alt-dialog-background: #f0f7ff;\n\t--img-alt-dialog-color: #132d46;\n}\n\nimg-alt-overlay.repositioned {\n\t--img-alt-button-inset-block-start: auto;\n\t--img-alt-button-inset-block-end: 0.75rem;\n\t--img-alt-button-inset-inline-start: 0.75rem;\n\t--img-alt-button-inset-inline-end: auto;\n\t--img-alt-overlay-inset-block-start: 0.75rem;\n\t--img-alt-overlay-inset-block-end: 4rem;\n\t--img-alt-overlay-inset-inline-start: 0.75rem;\n\t--img-alt-overlay-inset-inline-end: 0.75rem;\n}\n\nimg-alt-overlay.site-style {\n\t--img-alt-dialog-background: #000;\n\t--img-alt-dialog-color: #fff;\n\t--img-alt-overlay-inset-block-end: 0;\n\t--img-alt-overlay-inset-inline-start: 0;\n\t--img-alt-overlay-inset-inline-end: 0;\n}\n\nimg-alt-overlay.site-style [data-alt-dialog] {\n\tborder: 0;\n\tborder-radius: 0;\n}\n\nimg-alt-overlay.site-style {\n\t--img-alt-dialog-background: #000;\n\t--img-alt-dialog-color: #fff;\n\t--img-alt-overlay-inset-block-end: 0;\n\t--img-alt-overlay-inset-inline-start: 0;\n\t--img-alt-overlay-inset-inline-end: 0;\n}\n\nimg-alt-overlay.site-style [data-alt-dialog] {\n\tborder: 0;\n\tborder-radius: 0;\n}\n\nimg-alt-overlay.slide-up {\n\t--img-alt-overlay-inset-block-start: auto;\n\t--img-alt-overlay-inset-block-end: 0;\n\t--img-alt-overlay-inset-inline-start: 0;\n\t--img-alt-overlay-inset-inline-end: 0;\n}\n\nimg-alt-overlay.slide-up [data-alt-ui] {\n\tmax-block-size: calc(100% - 3.75rem);\n\toverflow: clip;\n}\n\nimg-alt-overlay.slide-up [data-alt-dialog] {\n\tmin-block-size: 4rem;\n\tmargin: 0;\n}\n\n@media (prefers-reduced-motion: no-preference) {\n\timg-alt-overlay.slide-up [data-alt-dialog] {\n\t\topacity: 0;\n\t\ttransform: translateY(100%);\n\t\ttransition:\n\t\t\tdisplay 300ms allow-discrete,\n\t\t\topacity 300ms ease,\n\t\t\ttransform 300ms ease;\n\t}\n\n\timg-alt-overlay.slide-up [data-alt-dialog][open] {\n\t\topacity: 1;\n\t\ttransform: translateY(0);\n\t}\n\n\t@starting-style {\n\t\timg-alt-overlay.slide-up [data-alt-dialog][open] {\n\t\t\topacity: 0;\n\t\t\ttransform: translateY(100%);\n\t\t}\n\t}\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"img-alt-overlay.js",
+		"img-alt-overlay.css",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "start-with-an-image",
+			"title": "Start with an image",
+			"description": "<p id=\"start-with-an-image-example\">\n\tThe button opens a command-driven dialog. The component never replaces or\n\tclones the image.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Start with an image code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "start-with-an-image/live.html" },
+			"sources": [
+				{
+					"file": "start-with-an-image/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay id=\"basic\">\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle beside a blue wall, with a basket on its handlebars.\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay id=&quot;basic&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle beside a blue wall, with a basket on its handlebars.&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay id=\"basic\">\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"A red bicycle beside a blue wall, with a basket on its handlebars.\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "translate-the-controls-fr-example",
+			"title": "French controls",
+			"description": "<p>\n\t<code>button-label</code>, <code>dialog-label</code>, and\n\t<code>close-label</code> replace all generated wording. They’re plain text;\n\t<code>lang</code> and <code>dir</code> inherit normally.\n</p>\n<p>\n\tThe matching <code>buttonLabel</code>, <code>dialogLabel</code>, and\n\t<code>closeLabel</code>\n\tproperties update the wording without closing an open description or moving\n\tfocus. Set a property to\n\t<code>null</code> to restore its default wording.\n</p>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Code de traduction en français",
+				"live": "Exemple interactif"
+			},
+			"live": { "html": "translate-the-controls-fr-example/live.html" },
+			"sources": [
+				{
+					"file": "translate-the-controls-fr-example/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay\n  id=\"french\"\n  button-label=\"Voir le texte alternatif\"\n  dialog-label=\"Description de l’image\"\n  close-label=\"Fermer\"\n>\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"Un vélo rouge devant un mur bleu, avec un panier sur le guidon.\"\n    loading=\"lazy\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay\n  id=&quot;french&quot;\n  button-label=&quot;Voir le texte alternatif&quot;\n  dialog-label=&quot;Description de l’image&quot;\n  close-label=&quot;Fermer&quot;\n&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;Un vélo rouge devant un mur bleu, avec un panier sur le guidon.&quot;\n    loading=&quot;lazy&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay\n\tid=\"french\"\n\tbutton-label=\"Voir le texte alternatif\"\n\tdialog-label=\"Description de l’image\"\n\tclose-label=\"Fermer\"\n>\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"Un vélo rouge devant un mur bleu, avec un panier sur le guidon.\"\n\t\tloading=\"lazy\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "translate-the-controls-ar-example",
+			"title": "Arabic controls",
+			"description": "",
+			"lang": "ar",
+			"dir": "ltr",
+			"labels": { "code": "مثال الشيفرة", "live": "مثال تفاعلي" },
+			"live": { "html": "translate-the-controls-ar-example/live.html" },
+			"sources": [
+				{
+					"file": "translate-the-controls-ar-example/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay\n  id=\"arabic\"\n  dir=\"rtl\"\n  button-label=\"عرض النص البديل\"\n  dialog-label=\"وصف الصورة\"\n  close-label=\"إغلاق\"\n>\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"دراجة حمراء أمام جدار أزرق، وسلة على المقود.\"\n    loading=\"lazy\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay\n  id=&quot;arabic&quot;\n  dir=&quot;rtl&quot;\n  button-label=&quot;عرض النص البديل&quot;\n  dialog-label=&quot;وصف الصورة&quot;\n  close-label=&quot;إغلاق&quot;\n&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;دراجة حمراء أمام جدار أزرق، وسلة على المقود.&quot;\n    loading=&quot;lazy&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay\n\tid=\"arabic\"\n\tdir=\"rtl\"\n\tbutton-label=\"عرض النص البديل\"\n\tdialog-label=\"وصف الصورة\"\n\tclose-label=\"إغلاق\"\n>\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"دراجة حمراء أمام جدار أزرق، وسلة على المقود.\"\n\t\tloading=\"lazy\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "keep-responsive-images-and-links",
+			"title": "Keep responsive images and links",
+			"description": "<p id=\"keep-responsive-images-and-links-example\">\n\tPut an image link inside the wrapper, not around it. The generated button\n\tremains outside the link. Keep captions outside the image wrapper.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Keep responsive images and links code 4",
+				"live": "Live example"
+			},
+			"live": { "html": "keep-responsive-images-and-links/live.html" },
+			"sources": [
+				{
+					"file": "keep-responsive-images-and-links/live.html",
+					"language": "html",
+					"code": "<figure>\n  <img-alt-overlay id=\"linked\">\n    <a href=\"../examples/assets/bicycle.svg\">\n      <picture>\n        <source\n          media=\"(min-width: 40em)\"\n          srcset=\"../examples/assets/bicycle.svg\"\n        />\n        <img\n          src=\"../examples/assets/bicycle.svg\"\n          width=\"640\"\n          height=\"360\"\n          alt=\"View the red bicycle illustration.\"\n          loading=\"lazy\"\n        />\n      </picture>\n    </a>\n  </img-alt-overlay>\n  <figcaption>A neighborhood bicycle.</figcaption>\n</figure>",
+					"marked": "&lt;figure&gt;\n  <mark>&lt;img-alt-overlay id=&quot;linked&quot;&gt;</mark>\n    &lt;a href=&quot;../examples/assets/bicycle.svg&quot;&gt;\n      &lt;picture&gt;\n        &lt;source\n          media=&quot;(min-width: 40em)&quot;\n          srcset=&quot;../examples/assets/bicycle.svg&quot;\n        /&gt;\n        &lt;img\n          src=&quot;../examples/assets/bicycle.svg&quot;\n          width=&quot;640&quot;\n          height=&quot;360&quot;\n          alt=&quot;View the red bicycle illustration.&quot;\n          loading=&quot;lazy&quot;\n        /&gt;\n      &lt;/picture&gt;\n    &lt;/a&gt;\n  <mark>&lt;/img-alt-overlay&gt;</mark>\n  &lt;figcaption&gt;A neighborhood bicycle.&lt;/figcaption&gt;\n&lt;/figure&gt;"
+				}
+			],
+			"html": "<figure>\n\t<img-alt-overlay id=\"linked\">\n\t\t<a href=\"../examples/assets/bicycle.svg\">\n\t\t\t<picture>\n\t\t\t\t<source\n\t\t\t\t\tmedia=\"(min-width: 40em)\"\n\t\t\t\t\tsrcset=\"../examples/assets/bicycle.svg\"\n\t\t\t\t/>\n\t\t\t\t<img\n\t\t\t\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\t\t\t\twidth=\"640\"\n\t\t\t\t\theight=\"360\"\n\t\t\t\t\talt=\"View the red bicycle illustration.\"\n\t\t\t\t\tloading=\"lazy\"\n\t\t\t\t/>\n\t\t\t</picture>\n\t\t</a>\n\t</img-alt-overlay>\n\t<figcaption>A neighborhood bicycle.</figcaption>\n</figure>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "theme-the-overlay-example",
+			"title": "Theme the overlay",
+			"description": "<p>\n\tThe optional stylesheet centers the description and gives the panel a\n\tminimum block size of 30% of its available image-overlay area, with a 4rem\n\tfloor for the Close button and its focus ring when space permits. Override\n\tthe percentage with\n\t<code>--img-alt-dialog-min-block-size</code>; this example uses 45%. Without\n\tthe stylesheet, the same native dialog works with browser-default\n\tpresentation.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Theme the overlay code 5",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "theme-the-overlay-example/live.html",
+				"styles": ["theme-the-overlay-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "theme-the-overlay-example/styles.css",
+					"language": "css",
+					"code": "img-alt-overlay.bright {\n  --img-alt-dialog-min-block-size: 45%;\n  --img-alt-button-background: #fff;\n  --img-alt-button-color: #132d46;\n  --img-alt-dialog-background: #f0f7ff;\n  --img-alt-dialog-color: #132d46;\n}",
+					"marked": "<mark>img-alt-overlay.bright {</mark>\n<mark>  --img-alt-dialog-min-block-size: 45%;</mark>\n<mark>  --img-alt-button-background: #fff;</mark>\n<mark>  --img-alt-button-color: #132d46;</mark>\n<mark>  --img-alt-dialog-background: #f0f7ff;</mark>\n<mark>  --img-alt-dialog-color: #132d46;</mark>\n<mark>}</mark>"
+				},
+				{
+					"file": "theme-the-overlay-example/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay class=\"bright\">\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle against a blue wall. Two dark wheels rest on a pale pavement.\"\n    loading=\"lazy\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay class=&quot;bright&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle against a blue wall. Two dark wheels rest on a pale pavement.&quot;\n    loading=&quot;lazy&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay class=\"bright\">\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"A red bicycle against a blue wall. Two dark wheels rest on a pale pavement.\"\n\t\tloading=\"lazy\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "img-alt-overlay.bright {\n\t--img-alt-dialog-min-block-size: 45%;\n\t--img-alt-button-background: #fff;\n\t--img-alt-button-color: #132d46;\n\t--img-alt-dialog-background: #f0f7ff;\n\t--img-alt-dialog-color: #132d46;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "inset-example",
+			"title": "Set all four logical insets",
+			"description": "<p id=\"set-all-four-logical-insets-example\">\n\tUse <code>--img-alt-button-inset-*</code> and\n\t<code>--img-alt-overlay-inset-*</code> to position the opener and overlay\n\tarea independently. Each supports <code>block-start</code>,\n\t<code>block-end</code>, <code>inline-start</code>, and\n\t<code>inline-end</code>. Inline sides follow the writing direction. Set the\n\topposing side to <code>auto</code> when moving a button to another edge.\n</p>\n<p>\n\tDefaults place the opener 0.5rem from block start and inline end. The\n\toverlay area starts 3.75rem from block start, leaving room for the opener,\n\twith 0.5rem on its other edges. The panel is centered inside that area. This\n\texample puts the opener at block end/inline start and reserves space for it\n\tbelow the panel.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Theme the overlay code 6",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "inset-example/live.html",
+				"styles": ["inset-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "inset-example/styles.css",
+					"language": "css",
+					"code": "img-alt-overlay.repositioned {\n  --img-alt-button-inset-block-start: auto;\n  --img-alt-button-inset-block-end: 0.75rem;\n  --img-alt-button-inset-inline-start: 0.75rem;\n  --img-alt-button-inset-inline-end: auto;\n  --img-alt-overlay-inset-block-start: 0.75rem;\n  --img-alt-overlay-inset-block-end: 4rem;\n  --img-alt-overlay-inset-inline-start: 0.75rem;\n  --img-alt-overlay-inset-inline-end: 0.75rem;\n}",
+					"marked": "<mark>img-alt-overlay.repositioned {</mark>\n<mark>  --img-alt-button-inset-block-start: auto;</mark>\n<mark>  --img-alt-button-inset-block-end: 0.75rem;</mark>\n<mark>  --img-alt-button-inset-inline-start: 0.75rem;</mark>\n<mark>  --img-alt-button-inset-inline-end: auto;</mark>\n<mark>  --img-alt-overlay-inset-block-start: 0.75rem;</mark>\n<mark>  --img-alt-overlay-inset-block-end: 4rem;</mark>\n<mark>  --img-alt-overlay-inset-inline-start: 0.75rem;</mark>\n<mark>  --img-alt-overlay-inset-inline-end: 0.75rem;</mark>\n<mark>}</mark>"
+				},
+				{
+					"file": "inset-example/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay id=\"repositioned\" class=\"repositioned\">\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle beside a blue wall.\"\n    loading=\"lazy\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay id=&quot;repositioned&quot; class=&quot;repositioned&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle beside a blue wall.&quot;\n    loading=&quot;lazy&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay id=\"repositioned\" class=\"repositioned\">\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"A red bicycle beside a blue wall.\"\n\t\tloading=\"lazy\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "img-alt-overlay.repositioned {\n\t--img-alt-button-inset-block-start: auto;\n\t--img-alt-button-inset-block-end: 0.75rem;\n\t--img-alt-button-inset-inline-start: 0.75rem;\n\t--img-alt-button-inset-inline-end: auto;\n\t--img-alt-overlay-inset-block-start: 0.75rem;\n\t--img-alt-overlay-inset-block-end: 4rem;\n\t--img-alt-overlay-inset-inline-start: 0.75rem;\n\t--img-alt-overlay-inset-inline-end: 0.75rem;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "site-style-example",
+			"title": "Match the website overlay",
+			"description": "<p id=\"match-the-website-overlay-example\">\n\tAdd <code>class=\"site-style\"</code> to the wrapper for a full-image-width\n\tpanel with white text on black, no border, and square corners, like the\n\t<a\n\t\thref=\"https://www.aaron-gustafson.com/notebook/there-can-be-only-one-redux/\"\n\t\t>overlay on Aaron’s website</a\n\t>. Setting both inline insets to zero lets the panel reach both image edges;\n\tthe opener keeps its own inset and remains clickable.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Theme the overlay code 7",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "site-style-example/live.html",
+				"styles": ["site-style-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "site-style-example/styles.css",
+					"language": "css",
+					"code": "img-alt-overlay.site-style {\n  --img-alt-dialog-background: #000;\n  --img-alt-dialog-color: #fff;\n  --img-alt-overlay-inset-block-end: 0;\n  --img-alt-overlay-inset-inline-start: 0;\n  --img-alt-overlay-inset-inline-end: 0;\n}\n\nimg-alt-overlay.site-style [data-alt-dialog] {\n  border: 0;\n  border-radius: 0;\n}",
+					"marked": "<mark>img-alt-overlay.site-style {</mark>\n<mark>  --img-alt-dialog-background: #000;</mark>\n<mark>  --img-alt-dialog-color: #fff;</mark>\n<mark>  --img-alt-overlay-inset-block-end: 0;</mark>\n<mark>  --img-alt-overlay-inset-inline-start: 0;</mark>\n<mark>  --img-alt-overlay-inset-inline-end: 0;</mark>\n<mark>}</mark>\n\n<mark>img-alt-overlay.site-style [data-alt-dialog] {</mark>\n<mark>  border: 0;</mark>\n<mark>  border-radius: 0;</mark>\n<mark>}</mark>"
+				},
+				{
+					"file": "site-style-example/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay id=\"site-style\" class=\"site-style\">\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle against a blue wall. Two dark wheels rest on a pale pavement.\"\n    loading=\"lazy\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay id=&quot;site-style&quot; class=&quot;site-style&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle against a blue wall. Two dark wheels rest on a pale pavement.&quot;\n    loading=&quot;lazy&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay id=\"site-style\" class=\"site-style\">\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"A red bicycle against a blue wall. Two dark wheels rest on a pale pavement.\"\n\t\tloading=\"lazy\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "img-alt-overlay.site-style {\n\t--img-alt-dialog-background: #000;\n\t--img-alt-dialog-color: #fff;\n\t--img-alt-overlay-inset-block-end: 0;\n\t--img-alt-overlay-inset-inline-start: 0;\n\t--img-alt-overlay-inset-inline-end: 0;\n}\n\nimg-alt-overlay.site-style [data-alt-dialog] {\n\tborder: 0;\n\tborder-radius: 0;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "slide-up-example",
+			"title": "Slide in from block end with CSS",
+			"description": "<p id=\"slide-in-from-block-end-with-css-example\">\n\tThis version uses <code>class=\"site-style slide-up\"</code>. It anchors the\n\tpanel to block end and both inline edges, then slides and fades it in and\n\tout over 300ms. The clipping layer keeps the motion inside the image. A 4rem\n\tminimum block size leaves room for the Close button and its focus ring, even\n\twith a short description. <code>@starting-style</code> defines the entry\n\tstate, and <code>allow-discrete</code> keeps the dialog rendered until the\n\texit finishes in supporting browsers; otherwise closing is immediate.\n\tReduced-motion preferences skip the transitions. No JavaScript animation\n\tcode is involved.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Theme the overlay code 8",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "slide-up-example/live.html",
+				"styles": ["slide-up-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "slide-up-example/styles.css",
+					"language": "css",
+					"code": "img-alt-overlay.site-style {\n  --img-alt-dialog-background: #000;\n  --img-alt-dialog-color: #fff;\n  --img-alt-overlay-inset-block-end: 0;\n  --img-alt-overlay-inset-inline-start: 0;\n  --img-alt-overlay-inset-inline-end: 0;\n}\n\nimg-alt-overlay.site-style [data-alt-dialog] {\n  border: 0;\n  border-radius: 0;\n}\n\nimg-alt-overlay.slide-up {\n  --img-alt-overlay-inset-block-start: auto;\n  --img-alt-overlay-inset-block-end: 0;\n  --img-alt-overlay-inset-inline-start: 0;\n  --img-alt-overlay-inset-inline-end: 0;\n}\n\nimg-alt-overlay.slide-up [data-alt-ui] {\n  max-block-size: calc(100% - 3.75rem);\n  overflow: clip;\n}\n\nimg-alt-overlay.slide-up [data-alt-dialog] {\n  min-block-size: 4rem;\n  margin: 0;\n}\n\n@media (prefers-reduced-motion: no-preference) {\n  img-alt-overlay.slide-up [data-alt-dialog] {\n    opacity: 0;\n    transform: translateY(100%);\n    transition:\n      display 300ms allow-discrete,\n      opacity 300ms ease,\n      transform 300ms ease;\n  }\n\n  img-alt-overlay.slide-up [data-alt-dialog][open] {\n    opacity: 1;\n    transform: translateY(0);\n  }\n\n  @starting-style {\n    img-alt-overlay.slide-up [data-alt-dialog][open] {\n      opacity: 0;\n      transform: translateY(100%);\n    }\n  }\n}",
+					"marked": "<mark>img-alt-overlay.site-style {</mark>\n<mark>  --img-alt-dialog-background: #000;</mark>\n<mark>  --img-alt-dialog-color: #fff;</mark>\n<mark>  --img-alt-overlay-inset-block-end: 0;</mark>\n<mark>  --img-alt-overlay-inset-inline-start: 0;</mark>\n<mark>  --img-alt-overlay-inset-inline-end: 0;</mark>\n<mark>}</mark>\n\n<mark>img-alt-overlay.site-style [data-alt-dialog] {</mark>\n<mark>  border: 0;</mark>\n<mark>  border-radius: 0;</mark>\n<mark>}</mark>\n\n<mark>img-alt-overlay.slide-up {</mark>\n<mark>  --img-alt-overlay-inset-block-start: auto;</mark>\n<mark>  --img-alt-overlay-inset-block-end: 0;</mark>\n<mark>  --img-alt-overlay-inset-inline-start: 0;</mark>\n<mark>  --img-alt-overlay-inset-inline-end: 0;</mark>\n<mark>}</mark>\n\n<mark>img-alt-overlay.slide-up [data-alt-ui] {</mark>\n<mark>  max-block-size: calc(100% - 3.75rem);</mark>\n<mark>  overflow: clip;</mark>\n<mark>}</mark>\n\n<mark>img-alt-overlay.slide-up [data-alt-dialog] {</mark>\n<mark>  min-block-size: 4rem;</mark>\n<mark>  margin: 0;</mark>\n<mark>}</mark>\n\n<mark>@media (prefers-reduced-motion: no-preference) {</mark>\n<mark>  img-alt-overlay.slide-up [data-alt-dialog] {</mark>\n<mark>    opacity: 0;</mark>\n<mark>    transform: translateY(100%);</mark>\n<mark>    transition:</mark>\n<mark>      display 300ms allow-discrete,</mark>\n<mark>      opacity 300ms ease,</mark>\n<mark>      transform 300ms ease;</mark>\n<mark>  }</mark>\n\n<mark>  img-alt-overlay.slide-up [data-alt-dialog][open] {</mark>\n<mark>    opacity: 1;</mark>\n<mark>    transform: translateY(0);</mark>\n<mark>  }</mark>\n\n<mark>  @starting-style {</mark>\n<mark>    img-alt-overlay.slide-up [data-alt-dialog][open] {</mark>\n<mark>      opacity: 0;</mark>\n<mark>      transform: translateY(100%);</mark>\n<mark>    }</mark>\n<mark>  }</mark>\n<mark>}</mark>"
+				},
+				{
+					"file": "slide-up-example/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay id=\"slide-up\" class=\"site-style slide-up\">\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle with a basket stands beside a blue wall.\"\n    loading=\"lazy\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay id=&quot;slide-up&quot; class=&quot;site-style slide-up&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle with a basket stands beside a blue wall.&quot;\n    loading=&quot;lazy&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay id=\"slide-up\" class=\"site-style slide-up\">\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"A red bicycle with a basket stands beside a blue wall.\"\n\t\tloading=\"lazy\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "img-alt-overlay.site-style {\n\t--img-alt-dialog-background: #000;\n\t--img-alt-dialog-color: #fff;\n\t--img-alt-overlay-inset-block-end: 0;\n\t--img-alt-overlay-inset-inline-start: 0;\n\t--img-alt-overlay-inset-inline-end: 0;\n}\n\nimg-alt-overlay.site-style [data-alt-dialog] {\n\tborder: 0;\n\tborder-radius: 0;\n}\n\nimg-alt-overlay.slide-up {\n\t--img-alt-overlay-inset-block-start: auto;\n\t--img-alt-overlay-inset-block-end: 0;\n\t--img-alt-overlay-inset-inline-start: 0;\n\t--img-alt-overlay-inset-inline-end: 0;\n}\n\nimg-alt-overlay.slide-up [data-alt-ui] {\n\tmax-block-size: calc(100% - 3.75rem);\n\toverflow: clip;\n}\n\nimg-alt-overlay.slide-up [data-alt-dialog] {\n\tmin-block-size: 4rem;\n\tmargin: 0;\n}\n\n@media (prefers-reduced-motion: no-preference) {\n\timg-alt-overlay.slide-up [data-alt-dialog] {\n\t\topacity: 0;\n\t\ttransform: translateY(100%);\n\t\ttransition:\n\t\t\tdisplay 300ms allow-discrete,\n\t\t\topacity 300ms ease,\n\t\t\ttransform 300ms ease;\n\t}\n\n\timg-alt-overlay.slide-up [data-alt-dialog][open] {\n\t\topacity: 1;\n\t\ttransform: translateY(0);\n\t}\n\n\t@starting-style {\n\t\timg-alt-overlay.slide-up [data-alt-dialog][open] {\n\t\t\topacity: 0;\n\t\t\ttransform: translateY(100%);\n\t\t}\n\t}\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "leave-decorative-images-alone",
+			"title": "Leave decorative images alone",
+			"description": "<p id=\"leave-decorative-images-alone-example\">\n\tEmpty alt text is intentional for decorative images, so no button appears.\n\tMissing alt text also produces no button, but authors still need to supply\n\tan appropriate alternative or mark the image decorative.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Leave decorative images alone code 9",
+				"live": "Live example"
+			},
+			"live": { "html": "leave-decorative-images-alone/live.html" },
+			"sources": [
+				{
+					"file": "leave-decorative-images-alone/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay id=\"decorative\">\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"\"\n    loading=\"lazy\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay id=&quot;decorative&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;&quot;\n    loading=&quot;lazy&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay id=\"decorative\">\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"\"\n\t\tloading=\"lazy\"\n\t/>\n</img-alt-overlay>\n<div hidden=\"\" id=\"missing\">\n\t<img-alt-overlay\n\t\t><img src=\"../examples/assets/bicycle.svg\" width=\"640\" height=\"360\"\n\t/></img-alt-overlay>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "loading-failure-and-long-descriptions",
+			"title": "Loading, failure, and long descriptions",
+			"description": "<p id=\"loading-failure-and-long-descriptions-example\">\n\tNothing hides the image while JavaScript loads. Disable JavaScript or block\n\tthe module request to check the native fallback. The component doesn’t fetch\n\timages, change loading hints, or depend on image load. Long descriptions\n\twrap and scroll inside the dialog.\n</p>\n<p>\n\tInvalid configuration emits\n\t<code>img-alt-overlay:error</code> and leaves authored markup alone. See the\n\t<a href=\"./esm.html\">versioned CDN example</a>\n\tfor class-only imports.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Loading, failure, and long descriptions code 10",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "loading-failure-and-long-descriptions/live.html"
+			},
+			"sources": [
+				{
+					"file": "loading-failure-and-long-descriptions/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay id=\"broken\">\n  <img\n    src=\"./missing-image.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle with a basket. The front wheel points slightly to the left; a blue wall fills the background.\"\n    loading=\"lazy\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay id=&quot;broken&quot;&gt;</mark>\n  &lt;img\n    src=&quot;./missing-image.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle with a basket. The front wheel points slightly to the left; a blue wall fills the background.&quot;\n    loading=&quot;lazy&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay id=\"broken\">\n\t<img\n\t\tsrc=\"./missing-image.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"A red bicycle with a basket. The front wheel points slightly to the left; a blue wall fills the background.\"\n\t\tloading=\"lazy\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "import-and-register-the-class",
+			"title": "Import and register the class",
+			"description": "<p id=\"import-and-register-the-class-example\">\n\tThis pinned URL works after this version is published. If loading fails, the\n\timage stays visible and no nonfunctional controls appear.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Import and register the class code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "import-and-register-the-class/live.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "import-and-register-the-class/registration.html",
+					"language": "javascript",
+					"code": "import { ImgAltOverlayElement } from\n'https://esm.sh/@aarongustafson/img-alt-overlay@1.1.0/img-alt-overlay.js?bundle&target=es2022';\ncustomElements.define( 'img-alt-overlay', ImgAltOverlayElement );",
+					"marked": "<mark>import { ImgAltOverlayElement } from\n'https://esm.sh/@aarongustafson/img-alt-overlay@1.1.0/img-alt-overlay.js?bundle&amp;target=es2022';\ncustomElements.define( 'img-alt-overlay', ImgAltOverlayElement );</mark>"
+				},
+				{
+					"file": "import-and-register-the-class/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay>\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle beside a blue wall, with a basket on its handlebars.\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle beside a blue wall, with a basket on its handlebars.&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay>\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"A red bicycle beside a blue wall, with a basket on its handlebars.\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "load-the-registration-entry-point",
+			"title": "Load the registration entry point",
+			"description": "<p id=\"load-the-registration-entry-point-example\">\n\tThis URL requires a published package. Failed loading leaves the image\n\tusable without adding a dead control. Prefer a pinned version for\n\tproduction.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Load the registration entry point code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "load-the-registration-entry-point/live.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "load-the-registration-entry-point/registration.html",
+					"language": "html",
+					"code": "<script\n  type=\"module\"\n  src=\"https://unpkg.com/@aarongustafson/img-alt-overlay@latest/define.js?module\"\n></script>\n\n<img-alt-overlay>\n  <img\n    src=\"bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle beside a blue wall.\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;script\n  type=&quot;module&quot;\n  src=&quot;https://unpkg.com/@aarongustafson/img-alt-overlay@latest/define.js?module&quot;\n&gt;&lt;/script&gt;\n\n&lt;img-alt-overlay&gt;\n  &lt;img\n    src=&quot;bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle beside a blue wall.&quot;\n  /&gt;\n&lt;/img-alt-overlay&gt;</mark>"
+				},
+				{
+					"file": "load-the-registration-entry-point/live.html",
+					"language": "html",
+					"code": "<img-alt-overlay>\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle beside a blue wall.\"\n  />\n</img-alt-overlay>",
+					"marked": "<mark>&lt;img-alt-overlay&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle beside a blue wall.&quot;\n  /&gt;\n<mark>&lt;/img-alt-overlay&gt;</mark>"
+				}
+			],
+			"html": "<img-alt-overlay>\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"A red bicycle beside a blue wall.\"\n\t/>\n</img-alt-overlay>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	],
+	"assets": [
+		{ "file": "media/bicycle.svg", "output": "examples/assets/bicycle.svg" }
+	]
+}
