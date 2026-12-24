@@ -5,6 +5,15 @@ export default [
 	...eslintConfig,
 	eslintConfigPrettier,
 	{
+		files: ['scripts/**/*.js'],
+		rules: {
+			'import-x/no-extraneous-dependencies': [
+				'error',
+				{ devDependencies: true },
+			],
+		},
+	},
+	{
 		files: ['demo/code-examples.js'],
 		rules: {
 			'import-x/no-unresolved': ['error', { ignore: ['^https://'] }],
@@ -18,6 +27,7 @@ export default [
 			'playwright-report/**',
 			'**/*.ts',
 			'**/*.html',
+			'_site/**',
 		],
 	},
 ];

@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>img-alt-overlay via esm.sh</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
-		<link rel="stylesheet" href="../img-alt-overlay.css" />
 		<link rel="stylesheet" href="./styles.css" />
 	</head>
 	<body data-demo-page="full" data-syntax-theme="github">
@@ -13,10 +12,10 @@
 		<header>
 			<p class="eyebrow">Web component / esm</p>
 			<h1>&lt;img-alt-overlay&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				A class-only import with manual registration. See the
 				<a href="../README.md">README</a>.
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/img-alt-overlay/blob/main/README.md"
@@ -31,7 +30,7 @@
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -43,7 +42,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -54,7 +53,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
@@ -62,48 +61,55 @@
 		<main id="main" tabindex="-1">
 			<p
 				id="microlighter-status"
-				data-loading-message="Loading optional code highlighting and Copy controls."
-				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
-				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 				class="enhancement-status"
 				role="status"
 				hidden
+				data-loading-message="Loading optional code highlighting and Copy controls."
+				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
+				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 			></p>
 
 			<section class="demo-section" id="import-and-register-the-class">
 				<h2>Import and register the class</h2>
-				<p>
+				<p id="import-and-register-the-class-example">
 					This pinned URL works after this version is published. If
 					loading fails, the image stays visible and no nonfunctional
 					controls appear.
 				</p>
-				<div
-					class="code-demo-pair"
-					id="import-and-register-the-class-example"
-				>
+
+				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
-							language="javascript"
+							language="html"
 							controls="copy"
-							data-label="JavaScript"
+							data-label="HTML"
 						>
 							<pre
-								aria-label="Import and register the class code 1"
 								tabindex="0"
-							><code><mark>import { ImgAltOverlayElement } from
-  'https://esm.sh/@aarongustafson/img-alt-overlay@1.1.0/img-alt-overlay.js?bundle&amp;target=es2022';</mark>
+								aria-label="Import and register the class code 1"
+								data-language="html"
+							><code>&lt;script type="module"&gt;
+<mark>import { ImgAltOverlayElement } from
+'https://esm.sh/@aarongustafson/img-alt-overlay@1.1.0/img-alt-overlay.js?bundle&amp;target=es2022';
+customElements.define( 'img-alt-overlay', ImgAltOverlayElement );</mark>
+&lt;/script&gt;
 
-<mark>customElements.define(
-  'img-alt-overlay', ImgAltOverlayElement
-);</mark></code></pre>
+<mark>&lt;img-alt-overlay&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;A red bicycle beside a blue wall, with a basket on its handlebars.&quot;
+  /&gt;
+<mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<img-alt-overlay>
 								<img
-									src="./bicycle.svg"
+									src="../examples/assets/bicycle.svg"
 									width="640"
 									height="360"
 									alt="A red bicycle beside a blue wall, with a basket on its handlebars."
@@ -131,6 +137,7 @@
 				customElements.define('img-alt-overlay', ImgAltOverlayElement);
 			}
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

@@ -1,0 +1,12 @@
+img-alt-overlay.site-style {
+	--img-alt-dialog-background: #000;
+	--img-alt-dialog-color: #fff;
+	--img-alt-overlay-inset-block-end: 0;
+	--img-alt-overlay-inset-inline-start: 0;
+	--img-alt-overlay-inset-inline-end: 0;
+}
+
+img-alt-overlay.site-style [data-alt-dialog] {
+	border: 0;
+	border-radius: 0;
+}

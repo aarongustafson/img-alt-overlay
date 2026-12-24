@@ -419,6 +419,18 @@ needed before release.
 
 ## Development
 
+Edit the walkthrough in [examples/](./examples/) and run
+`npm run examples:build` to regenerate the demos and published
+[example catalog](./examples/catalog.json). Don’t edit generated demo HTML or
+styles directly; see the [authoring guide](./examples/README.md).
+`npm run examples:check` checks for stale output, and `npm run pages:build`
+stages the public site under `_site/` without deploying it.
+
+The local illustration’s authored source is
+[examples/media/bicycle.svg](./examples/media/bicycle.svg). The compiler copies
+it byte-for-byte to `examples/assets/bicycle.svg`; image sources, responsive
+candidates, and links use that declared asset.
+
 Browser CI uses the official Playwright image rather than downloading browser
 engines and system packages on each run. Keep its version in
 `.github/workflows/ci.yml` aligned with the locked Playwright packages;
@@ -451,11 +463,12 @@ claim a future package is available from the CDN.
 
 The starter’s release hooks remain intact:
 
-- `version`: `node scripts/update-demo-versions.js && git add demo/esm.html`
+- `version`: `node scripts/update-demo-versions.js && npm run examples:build -- --stage && git add examples/esm/registration.html`
 - `postversion`: `git push --follow-tags`
 
 When explicitly releasing, `npm version minor` updates package metadata and the
-versioned CDN demo, creates the version commit and annotated tag, and pushes the
+authored CDN import and all generated demos/catalog/assets, creates the version
+commit and annotated tag, and pushes the
 branch and tag. Don’t run it merely to test readiness.
 
 The tag-triggered `publish.yml` workflow uses npm trusted publishing. Reserve

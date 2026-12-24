@@ -5,9 +5,6 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>img-alt-overlay demo</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
-		<link rel="stylesheet" href="../img-alt-overlay.css" />
-		<link rel="modulepreload" href="../img-alt-overlay.js" />
-		<script type="module" src="../define.js"></script>
 		<link rel="stylesheet" href="./styles.css" />
 	</head>
 	<body data-demo-page="full" data-syntax-theme="github">
@@ -15,11 +12,11 @@
 		<header>
 			<p class="eyebrow">Web component / Examples</p>
 			<h1>&lt;img-alt-overlay&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				Read an image’s alternative text in an in-image overlay. See the
 				<a href="../README.md">README</a> for installation and API
 				details.
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/img-alt-overlay/blob/main/README.md"
@@ -34,7 +31,7 @@
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -46,7 +43,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -57,7 +54,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
@@ -65,14 +62,13 @@
 		<main id="main" tabindex="-1">
 			<p
 				id="microlighter-status"
-				data-loading-message="Loading optional code highlighting and Copy controls."
-				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
-				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 				class="enhancement-status"
 				role="status"
 				hidden
+				data-loading-message="Loading optional code highlighting and Copy controls."
+				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
+				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 			></p>
-
 			<p>
 				Wrap one image, optionally inside a picture or link. The
 				component adds a “View alt text” button only when the image has
@@ -89,13 +85,15 @@
 					alternative text still work; no dialog buttons are added.
 				</p></noscript
 			>
+
 			<section class="demo-section" id="start-with-an-image">
 				<h2>Start with an image</h2>
-				<p>
+				<p id="start-with-an-image-example">
 					The button opens a command-driven dialog. The component
 					never replaces or clones the image.
 				</p>
-				<div class="code-demo-pair" id="start-with-an-image-example">
+
+				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
@@ -105,19 +103,23 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Start with an image code 1"
 								tabindex="0"
-							><code><mark>&lt;img-alt-overlay&gt;</mark>
-  &lt;img src="bicycle.svg"
-    width="640" height="360"
-    alt="A red bicycle beside a blue wall, with a basket on its handlebars."&gt;
+								aria-label="Start with an image code 1"
+								data-language="html"
+							><code><mark>&lt;img-alt-overlay id=&quot;basic&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;A red bicycle beside a blue wall, with a basket on its handlebars.&quot;
+  /&gt;
 <mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<img-alt-overlay id="basic">
 								<img
-									src="./bicycle.svg"
+									src="../examples/assets/bicycle.svg"
 									width="640"
 									height="360"
 									alt="A red bicycle beside a blue wall, with a basket on its handlebars."
@@ -129,128 +131,150 @@
 			</section>
 			<section class="demo-section" id="translate-the-controls">
 				<h2>Translate the controls</h2>
-				<p>
-					<code>button-label</code>, <code>dialog-label</code>, and
-					<code>close-label</code> replace all generated wording.
-					They’re plain text; <code>lang</code> and
-					<code>dir</code> inherit normally.
-				</p>
-				<p>
-					The matching <code>buttonLabel</code>,
-					<code>dialogLabel</code>, and <code>closeLabel</code>
-					properties update the wording without closing an open
-					description or moving focus. Set a property to
-					<code>null</code> to restore its default wording.
-				</p>
-				<div
-					class="code-demo-pair"
+				<section
+					class="demo-section"
 					id="translate-the-controls-fr-example"
 				>
-					<tabbed-interface data-demo-tabs presentation="linear">
-						<h3 data-demo-tab="code" hidden>Code</h3>
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								lang="fr"
-								data-language="html"
-								aria-label="Code de traduction en français"
-								tabindex="0"
-							><code><mark>&lt;img-alt-overlay
-  button-label="Voir le texte alternatif"
-  dialog-label="Description de l’image"
-  close-label="Fermer"&gt;</mark>
-  &lt;img src="bicycle.svg" width="640" height="360"
-    alt="Un vélo rouge devant un mur bleu, avec un panier sur le guidon."&gt;
-<mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
-						</micro-lighter>
-						<h3 data-demo-tab="live" hidden>Live example</h3>
-						<div
-							class="demo"
-							lang="fr"
-							data-demo-label="Exemple interactif"
-						>
-							<img-alt-overlay
-								id="french"
-								button-label="Voir le texte alternatif"
-								dialog-label="Description de l’image"
-								close-label="Fermer"
+					<h3>French controls</h3>
+					<p>
+						<code>button-label</code>, <code>dialog-label</code>,
+						and <code>close-label</code> replace all generated
+						wording. They’re plain text; <code>lang</code> and
+						<code>dir</code> inherit normally.
+					</p>
+					<p>
+						The matching <code>buttonLabel</code>,
+						<code>dialogLabel</code>, and
+						<code>closeLabel</code>
+						properties update the wording without closing an open
+						description or moving focus. Set a property to
+						<code>null</code> to restore its default wording.
+					</p>
+
+					<div class="code-demo-pair">
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
 							>
-								<img
-									src="./bicycle.svg"
-									width="640"
-									height="360"
-									alt="Un vélo rouge devant un mur bleu, avec un panier sur le guidon."
-									loading="lazy"
-								/>
-							</img-alt-overlay>
-						</div>
-					</tabbed-interface>
-				</div>
-				<div
-					class="code-demo-pair"
+								<pre
+									tabindex="0"
+									aria-label="Code de traduction en français"
+									lang="fr"
+									data-language="html"
+								><code><mark>&lt;img-alt-overlay
+  id=&quot;french&quot;
+  button-label=&quot;Voir le texte alternatif&quot;
+  dialog-label=&quot;Description de l’image&quot;
+  close-label=&quot;Fermer&quot;
+&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;Un vélo rouge devant un mur bleu, avec un panier sur le guidon.&quot;
+    loading=&quot;lazy&quot;
+  /&gt;
+<mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div
+								class="demo"
+								data-demo-label="Exemple interactif"
+								lang="fr"
+							>
+								<img-alt-overlay
+									id="french"
+									button-label="Voir le texte alternatif"
+									dialog-label="Description de l’image"
+									close-label="Fermer"
+								>
+									<img
+										src="../examples/assets/bicycle.svg"
+										width="640"
+										height="360"
+										alt="Un vélo rouge devant un mur bleu, avec un panier sur le guidon."
+										loading="lazy"
+									/>
+								</img-alt-overlay>
+							</div>
+						</tabbed-interface>
+					</div>
+				</section>
+				<section
+					class="demo-section"
 					id="translate-the-controls-ar-example"
 				>
-					<tabbed-interface data-demo-tabs presentation="linear">
-						<h3 data-demo-tab="code" hidden>Code</h3>
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								lang="ar"
-								data-language="html"
-								aria-label="مثال الشيفرة"
-								tabindex="0"
-							><code><mark>&lt;img-alt-overlay dir="rtl"
-  button-label="عرض النص البديل"
-  dialog-label="وصف الصورة"
-  close-label="إغلاق"&gt;</mark>
-  &lt;img src="bicycle.svg" width="640" height="360"
-    alt="دراجة حمراء أمام جدار أزرق، وسلة على المقود."&gt;
-<mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
-						</micro-lighter>
-						<h3 data-demo-tab="live" hidden>Live example</h3>
-						<div
-							class="demo"
-							lang="ar"
-							data-demo-label="مثال تفاعلي"
-						>
-							<img-alt-overlay
-								id="arabic"
-								dir="rtl"
-								button-label="عرض النص البديل"
-								dialog-label="وصف الصورة"
-								close-label="إغلاق"
+					<h3>Arabic controls</h3>
+
+					<div class="code-demo-pair">
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
 							>
-								<img
-									src="./bicycle.svg"
-									width="640"
-									height="360"
-									alt="دراجة حمراء أمام جدار أزرق، وسلة على المقود."
-									loading="lazy"
-								/>
-							</img-alt-overlay>
-						</div>
-					</tabbed-interface>
-				</div>
+								<pre
+									tabindex="0"
+									aria-label="مثال الشيفرة"
+									lang="ar"
+									data-language="html"
+								><code><mark>&lt;img-alt-overlay
+  id=&quot;arabic&quot;
+  dir=&quot;rtl&quot;
+  button-label=&quot;عرض النص البديل&quot;
+  dialog-label=&quot;وصف الصورة&quot;
+  close-label=&quot;إغلاق&quot;
+&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;دراجة حمراء أمام جدار أزرق، وسلة على المقود.&quot;
+    loading=&quot;lazy&quot;
+  /&gt;
+<mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div
+								class="demo"
+								data-demo-label="مثال تفاعلي"
+								lang="ar"
+							>
+								<img-alt-overlay
+									id="arabic"
+									dir="rtl"
+									button-label="عرض النص البديل"
+									dialog-label="وصف الصورة"
+									close-label="إغلاق"
+								>
+									<img
+										src="../examples/assets/bicycle.svg"
+										width="640"
+										height="360"
+										alt="دراجة حمراء أمام جدار أزرق، وسلة على المقود."
+										loading="lazy"
+									/>
+								</img-alt-overlay>
+							</div>
+						</tabbed-interface>
+					</div>
+				</section>
 			</section>
 			<section class="demo-section" id="keep-responsive-images-and-links">
 				<h2>Keep responsive images and links</h2>
-				<p>
+				<p id="keep-responsive-images-and-links-example">
 					Put an image link inside the wrapper, not around it. The
 					generated button remains outside the link. Keep captions
 					outside the image wrapper.
 				</p>
-				<div
-					class="code-demo-pair"
-					id="keep-responsive-images-and-links-example"
-				>
+
+				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
@@ -260,16 +284,24 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Keep responsive images and links code 4"
 								tabindex="0"
+								aria-label="Keep responsive images and links code 4"
+								data-language="html"
 							><code>&lt;figure&gt;
-  <mark>&lt;img-alt-overlay&gt;</mark>
-    &lt;a href="bicycle.svg"&gt;
+  <mark>&lt;img-alt-overlay id=&quot;linked&quot;&gt;</mark>
+    &lt;a href=&quot;../examples/assets/bicycle.svg&quot;&gt;
       &lt;picture&gt;
-        &lt;source media="(min-width: 40em)"
-          srcset="bicycle.svg"&gt;
-        &lt;img src="bicycle.svg" width="640"
-          height="360" alt="View the red bicycle illustration."&gt;
+        &lt;source
+          media=&quot;(min-width: 40em)&quot;
+          srcset=&quot;../examples/assets/bicycle.svg&quot;
+        /&gt;
+        &lt;img
+          src=&quot;../examples/assets/bicycle.svg&quot;
+          width=&quot;640&quot;
+          height=&quot;360&quot;
+          alt=&quot;View the red bicycle illustration.&quot;
+          loading=&quot;lazy&quot;
+        /&gt;
       &lt;/picture&gt;
     &lt;/a&gt;
   <mark>&lt;/img-alt-overlay&gt;</mark>
@@ -280,14 +312,16 @@
 						<div class="demo" data-demo-label="Live example">
 							<figure>
 								<img-alt-overlay id="linked">
-									<a href="./bicycle.svg">
+									<a href="../examples/assets/bicycle.svg">
 										<picture>
 											<source
 												media="(min-width: 40em)"
-												srcset="./bicycle.svg"
+												srcset="
+													../examples/assets/bicycle.svg
+												"
 											/>
 											<img
-												src="./bicycle.svg"
+												src="../examples/assets/bicycle.svg"
 												width="640"
 												height="360"
 												alt="View the red bicycle illustration."
@@ -304,265 +338,337 @@
 			</section>
 			<section class="demo-section" id="theme-the-overlay">
 				<h2>Theme the overlay</h2>
-				<p>
-					The optional stylesheet centers the description and gives
-					the panel a minimum block size of 30% of its available
-					image-overlay area, with a 4rem floor for the Close button
-					and its focus ring when space permits. Override the
-					percentage with
-					<code>--img-alt-dialog-min-block-size</code>; this example
-					uses 45%. Without the stylesheet, the same native dialog
-					works with browser-default presentation.
-				</p>
-				<div class="code-demo-pair" id="theme-the-overlay-example">
-					<tabbed-interface data-demo-tabs presentation="linear">
-						<h3 data-demo-tab="code" hidden>Code</h3>
-						<micro-lighter
-							class="code-panel"
-							language="css"
-							controls="copy"
-							data-label="CSS"
-						>
-							<pre
-								aria-label="Theme the overlay code 5"
-								tabindex="0"
-							><code><mark>img-alt-overlay.bright</mark> {
-  <mark>--img-alt-dialog-min-block-size: 45%;</mark>
-  <mark>--img-alt-button-background: #fff;</mark>
-  <mark>--img-alt-button-color: #132d46;</mark>
-  <mark>--img-alt-dialog-background: #f0f7ff;</mark>
-  <mark>--img-alt-dialog-color: #132d46;</mark>
-}</code></pre>
-						</micro-lighter>
-						<h3 data-demo-tab="live" hidden>Live example</h3>
-						<div class="demo" data-demo-label="Live example">
-							<img-alt-overlay class="bright">
-								<img
-									src="./bicycle.svg"
-									width="640"
-									height="360"
-									alt="A red bicycle against a blue wall. Two dark wheels rest on a pale pavement."
-									loading="lazy"
-								/>
-							</img-alt-overlay>
-						</div>
-					</tabbed-interface>
-				</div>
-				<h3 id="inset-example">Set all four logical insets</h3>
-				<p>
-					Use <code>--img-alt-button-inset-*</code> and
-					<code>--img-alt-overlay-inset-*</code> to position the
-					opener and overlay area independently. Each supports
-					<code>block-start</code>, <code>block-end</code>,
-					<code>inline-start</code>, and <code>inline-end</code>.
-					Inline sides follow the writing direction. Set the opposing
-					side to <code>auto</code> when moving a button to another
-					edge.
-				</p>
-				<p>
-					Defaults place the opener 0.5rem from block start and inline
-					end. The overlay area starts 3.75rem from block start,
-					leaving room for the opener, with 0.5rem on its other edges.
-					The panel is centered inside that area. This example puts
-					the opener at block end/inline start and reserves space for
-					it below the panel.
-				</p>
-				<div
-					class="code-demo-pair"
-					id="set-all-four-logical-insets-example"
-				>
-					<tabbed-interface data-demo-tabs presentation="linear">
-						<h4 data-demo-tab="code" hidden>Code</h4>
-						<micro-lighter
-							class="code-panel"
-							language="css"
-							controls="copy"
-							data-label="CSS"
-						>
-							<pre
-								aria-label="Theme the overlay code 6"
-								tabindex="0"
-							><code><mark>img-alt-overlay.repositioned</mark> {
-  <mark>--img-alt-button-inset-block-start: auto;</mark>
-  <mark>--img-alt-button-inset-block-end: 0.75rem;</mark>
-  <mark>--img-alt-button-inset-inline-start: 0.75rem;</mark>
-  <mark>--img-alt-button-inset-inline-end: auto;</mark>
-  <mark>--img-alt-overlay-inset-block-start: 0.75rem;</mark>
-  <mark>--img-alt-overlay-inset-block-end: 4rem;</mark>
-  <mark>--img-alt-overlay-inset-inline-start: 0.75rem;</mark>
-  <mark>--img-alt-overlay-inset-inline-end: 0.75rem;</mark>
-}</code></pre>
-						</micro-lighter>
-						<h4 data-demo-tab="live" hidden>Live example</h4>
-						<div class="demo" data-demo-label="Live example">
-							<img-alt-overlay
-								id="repositioned"
-								class="repositioned"
+				<section class="demo-section" id="theme-the-overlay-example">
+					<h3>Theme the overlay</h3>
+					<p>
+						The optional stylesheet centers the description and
+						gives the panel a minimum block size of 30% of its
+						available image-overlay area, with a 4rem floor for the
+						Close button and its focus ring when space permits.
+						Override the percentage with
+						<code>--img-alt-dialog-min-block-size</code>; this
+						example uses 45%. Without the stylesheet, the same
+						native dialog works with browser-default presentation.
+					</p>
+
+					<div class="code-demo-pair">
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
 							>
-								<img
-									src="./bicycle.svg"
-									width="640"
-									height="360"
-									alt="A red bicycle beside a blue wall."
-									loading="lazy"
-								/>
-							</img-alt-overlay>
-						</div>
-					</tabbed-interface>
-				</div>
-				<h3 id="site-style-example">Match the website overlay</h3>
-				<p>
-					Add <code>class="site-style"</code> to the wrapper for a
-					full-image-width panel with white text on black, no border,
-					and square corners, like the
-					<a
-						href="https://www.aaron-gustafson.com/notebook/there-can-be-only-one-redux/"
-						>overlay on Aaron’s website</a
-					>. Setting both inline insets to zero lets the panel reach
-					both image edges; the opener keeps its own inset and remains
-					clickable.
-				</p>
-				<div
-					class="code-demo-pair"
-					id="match-the-website-overlay-example"
-				>
-					<tabbed-interface data-demo-tabs presentation="linear">
-						<h4 data-demo-tab="code" hidden>Code</h4>
-						<micro-lighter
-							class="code-panel"
-							language="css"
-							controls="copy"
-							data-label="CSS"
-						>
-							<pre
-								aria-label="Theme the overlay code 7"
-								tabindex="0"
-							><code><mark>img-alt-overlay.site-style</mark> {
-  <mark>--img-alt-dialog-background: #000;</mark>
-  <mark>--img-alt-dialog-color: #fff;</mark>
-  <mark>--img-alt-overlay-inset-block-end: 0;</mark>
-  <mark>--img-alt-overlay-inset-inline-start: 0;</mark>
-  <mark>--img-alt-overlay-inset-inline-end: 0;</mark>
-}
+								<pre
+									tabindex="0"
+									aria-label="Theme the overlay code 5"
+									data-language="html"
+								><code>&lt;style&gt;
+<mark>img-alt-overlay.bright {</mark>
+<mark>  --img-alt-dialog-min-block-size: 45%;</mark>
+<mark>  --img-alt-button-background: #fff;</mark>
+<mark>  --img-alt-button-color: #132d46;</mark>
+<mark>  --img-alt-dialog-background: #f0f7ff;</mark>
+<mark>  --img-alt-dialog-color: #132d46;</mark>
+<mark>}</mark>
+&lt;/style&gt;
 
-<mark>img-alt-overlay.site-style [data-alt-dialog]</mark> {
-  border: 0;
-  border-radius: 0;
-}</code></pre>
-						</micro-lighter>
-						<h4 data-demo-tab="live" hidden>Live example</h4>
-						<div class="demo" data-demo-label="Live example">
-							<img-alt-overlay id="site-style" class="site-style">
-								<img
-									src="./bicycle.svg"
-									width="640"
-									height="360"
-									alt="A red bicycle against a blue wall. Two dark wheels rest on a pale pavement."
-									loading="lazy"
-								/>
-							</img-alt-overlay>
-						</div>
-					</tabbed-interface>
-				</div>
-				<h3 id="slide-up-example">Slide in from block end with CSS</h3>
-				<p>
-					This version uses <code>class="site-style slide-up"</code>.
-					It anchors the panel to block end and both inline edges,
-					then slides and fades it in and out over 300ms. The clipping
-					layer keeps the motion inside the image. A 4rem minimum
-					block size leaves room for the Close button and its focus
-					ring, even with a short description.
-					<code>@starting-style</code> defines the entry state, and
-					<code>allow-discrete</code> keeps the dialog rendered until
-					the exit finishes in supporting browsers; otherwise closing
-					is immediate. Reduced-motion preferences skip the
-					transitions. No JavaScript animation code is involved.
-				</p>
-				<div
-					class="code-demo-pair"
-					id="slide-in-from-block-end-with-css-example"
-				>
-					<tabbed-interface data-demo-tabs presentation="linear">
-						<h4 data-demo-tab="code" hidden>Code</h4>
-						<micro-lighter
-							class="code-panel"
-							language="css"
-							controls="copy"
-							data-label="CSS"
-						>
-							<pre
-								aria-label="Theme the overlay code 8"
-								tabindex="0"
-							><code><mark>img-alt-overlay.slide-up</mark> {
-  <mark>--img-alt-overlay-inset-block-start: auto;</mark>
-  <mark>--img-alt-overlay-inset-block-end: 0;</mark>
-  <mark>--img-alt-overlay-inset-inline-start: 0;</mark>
-  <mark>--img-alt-overlay-inset-inline-end: 0;</mark>
-}
+<mark>&lt;img-alt-overlay class=&quot;bright&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;A red bicycle against a blue wall. Two dark wheels rest on a pale pavement.&quot;
+    loading=&quot;lazy&quot;
+  /&gt;
+<mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<img-alt-overlay class="bright">
+									<img
+										src="../examples/assets/bicycle.svg"
+										width="640"
+										height="360"
+										alt="A red bicycle against a blue wall. Two dark wheels rest on a pale pavement."
+										loading="lazy"
+									/>
+								</img-alt-overlay>
+							</div>
+						</tabbed-interface>
+					</div>
+				</section>
+				<section class="demo-section" id="inset-example">
+					<h3>Set all four logical insets</h3>
+					<p id="set-all-four-logical-insets-example">
+						Use <code>--img-alt-button-inset-*</code> and
+						<code>--img-alt-overlay-inset-*</code> to position the
+						opener and overlay area independently. Each supports
+						<code>block-start</code>, <code>block-end</code>,
+						<code>inline-start</code>, and <code>inline-end</code>.
+						Inline sides follow the writing direction. Set the
+						opposing side to <code>auto</code> when moving a button
+						to another edge.
+					</p>
+					<p>
+						Defaults place the opener 0.5rem from block start and
+						inline end. The overlay area starts 3.75rem from block
+						start, leaving room for the opener, with 0.5rem on its
+						other edges. The panel is centered inside that area.
+						This example puts the opener at block end/inline start
+						and reserves space for it below the panel.
+					</p>
 
-<mark>img-alt-overlay.slide-up [data-alt-ui]</mark> {
-  max-block-size: calc(100% - 3.75rem);
-  overflow: clip;
-}
-
-<mark>img-alt-overlay.slide-up [data-alt-dialog]</mark> {
-  min-block-size: 4rem;
-  margin: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  <mark>img-alt-overlay.slide-up [data-alt-dialog]</mark> {
-    opacity: 0;
-    transform: translateY(100%);
-    transition:
-      display 300ms allow-discrete,
-      opacity 300ms ease,
-      transform 300ms ease;
-  }
-
-  <mark>img-alt-overlay.slide-up [data-alt-dialog][open]</mark> {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @starting-style {
-    <mark>img-alt-overlay.slide-up [data-alt-dialog][open]</mark> {
-      opacity: 0;
-      transform: translateY(100%);
-    }
-  }
-}</code></pre>
-						</micro-lighter>
-						<h4 data-demo-tab="live" hidden>Live example</h4>
-						<div class="demo" data-demo-label="Live example">
-							<img-alt-overlay
-								id="slide-up"
-								class="site-style slide-up"
+					<div class="code-demo-pair">
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
 							>
-								<img
-									src="./bicycle.svg"
-									width="640"
-									height="360"
-									alt="A red bicycle with a basket stands beside a blue wall."
-									loading="lazy"
-								/>
-							</img-alt-overlay>
-						</div>
-					</tabbed-interface>
-				</div>
+								<pre
+									tabindex="0"
+									aria-label="Theme the overlay code 6"
+									data-language="html"
+								><code>&lt;style&gt;
+<mark>img-alt-overlay.repositioned {</mark>
+<mark>  --img-alt-button-inset-block-start: auto;</mark>
+<mark>  --img-alt-button-inset-block-end: 0.75rem;</mark>
+<mark>  --img-alt-button-inset-inline-start: 0.75rem;</mark>
+<mark>  --img-alt-button-inset-inline-end: auto;</mark>
+<mark>  --img-alt-overlay-inset-block-start: 0.75rem;</mark>
+<mark>  --img-alt-overlay-inset-block-end: 4rem;</mark>
+<mark>  --img-alt-overlay-inset-inline-start: 0.75rem;</mark>
+<mark>  --img-alt-overlay-inset-inline-end: 0.75rem;</mark>
+<mark>}</mark>
+&lt;/style&gt;
+
+<mark>&lt;img-alt-overlay id=&quot;repositioned&quot; class=&quot;repositioned&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;A red bicycle beside a blue wall.&quot;
+    loading=&quot;lazy&quot;
+  /&gt;
+<mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<img-alt-overlay
+									id="repositioned"
+									class="repositioned"
+								>
+									<img
+										src="../examples/assets/bicycle.svg"
+										width="640"
+										height="360"
+										alt="A red bicycle beside a blue wall."
+										loading="lazy"
+									/>
+								</img-alt-overlay>
+							</div>
+						</tabbed-interface>
+					</div>
+				</section>
+				<section class="demo-section" id="site-style-example">
+					<h3>Match the website overlay</h3>
+					<p id="match-the-website-overlay-example">
+						Add <code>class="site-style"</code> to the wrapper for a
+						full-image-width panel with white text on black, no
+						border, and square corners, like the
+						<a
+							href="https://www.aaron-gustafson.com/notebook/there-can-be-only-one-redux/"
+							>overlay on Aaron’s website</a
+						>. Setting both inline insets to zero lets the panel
+						reach both image edges; the opener keeps its own inset
+						and remains clickable.
+					</p>
+
+					<div class="code-demo-pair">
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									tabindex="0"
+									aria-label="Theme the overlay code 7"
+									data-language="html"
+								><code>&lt;style&gt;
+<mark>img-alt-overlay.site-style {</mark>
+<mark>  --img-alt-dialog-background: #000;</mark>
+<mark>  --img-alt-dialog-color: #fff;</mark>
+<mark>  --img-alt-overlay-inset-block-end: 0;</mark>
+<mark>  --img-alt-overlay-inset-inline-start: 0;</mark>
+<mark>  --img-alt-overlay-inset-inline-end: 0;</mark>
+<mark>}</mark>
+
+<mark>img-alt-overlay.site-style [data-alt-dialog] {</mark>
+<mark>  border: 0;</mark>
+<mark>  border-radius: 0;</mark>
+<mark>}</mark>
+&lt;/style&gt;
+
+<mark>&lt;img-alt-overlay id=&quot;site-style&quot; class=&quot;site-style&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;A red bicycle against a blue wall. Two dark wheels rest on a pale pavement.&quot;
+    loading=&quot;lazy&quot;
+  /&gt;
+<mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<img-alt-overlay
+									id="site-style"
+									class="site-style"
+								>
+									<img
+										src="../examples/assets/bicycle.svg"
+										width="640"
+										height="360"
+										alt="A red bicycle against a blue wall. Two dark wheels rest on a pale pavement."
+										loading="lazy"
+									/>
+								</img-alt-overlay>
+							</div>
+						</tabbed-interface>
+					</div>
+				</section>
+				<section class="demo-section" id="slide-up-example">
+					<h3>Slide in from block end with CSS</h3>
+					<p id="slide-in-from-block-end-with-css-example">
+						This version uses
+						<code>class="site-style slide-up"</code>. It anchors the
+						panel to block end and both inline edges, then slides
+						and fades it in and out over 300ms. The clipping layer
+						keeps the motion inside the image. A 4rem minimum block
+						size leaves room for the Close button and its focus
+						ring, even with a short description.
+						<code>@starting-style</code> defines the entry state,
+						and <code>allow-discrete</code> keeps the dialog
+						rendered until the exit finishes in supporting browsers;
+						otherwise closing is immediate. Reduced-motion
+						preferences skip the transitions. No JavaScript
+						animation code is involved.
+					</p>
+
+					<div class="code-demo-pair">
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									tabindex="0"
+									aria-label="Theme the overlay code 8"
+									data-language="html"
+								><code>&lt;style&gt;
+<mark>img-alt-overlay.site-style {</mark>
+<mark>  --img-alt-dialog-background: #000;</mark>
+<mark>  --img-alt-dialog-color: #fff;</mark>
+<mark>  --img-alt-overlay-inset-block-end: 0;</mark>
+<mark>  --img-alt-overlay-inset-inline-start: 0;</mark>
+<mark>  --img-alt-overlay-inset-inline-end: 0;</mark>
+<mark>}</mark>
+
+<mark>img-alt-overlay.site-style [data-alt-dialog] {</mark>
+<mark>  border: 0;</mark>
+<mark>  border-radius: 0;</mark>
+<mark>}</mark>
+
+<mark>img-alt-overlay.slide-up {</mark>
+<mark>  --img-alt-overlay-inset-block-start: auto;</mark>
+<mark>  --img-alt-overlay-inset-block-end: 0;</mark>
+<mark>  --img-alt-overlay-inset-inline-start: 0;</mark>
+<mark>  --img-alt-overlay-inset-inline-end: 0;</mark>
+<mark>}</mark>
+
+<mark>img-alt-overlay.slide-up [data-alt-ui] {</mark>
+<mark>  max-block-size: calc(100% - 3.75rem);</mark>
+<mark>  overflow: clip;</mark>
+<mark>}</mark>
+
+<mark>img-alt-overlay.slide-up [data-alt-dialog] {</mark>
+<mark>  min-block-size: 4rem;</mark>
+<mark>  margin: 0;</mark>
+<mark>}</mark>
+
+<mark>@media (prefers-reduced-motion: no-preference) {</mark>
+<mark>  img-alt-overlay.slide-up [data-alt-dialog] {</mark>
+<mark>    opacity: 0;</mark>
+<mark>    transform: translateY(100%);</mark>
+<mark>    transition:</mark>
+<mark>      display 300ms allow-discrete,</mark>
+<mark>      opacity 300ms ease,</mark>
+<mark>      transform 300ms ease;</mark>
+<mark>  }</mark>
+
+<mark>  img-alt-overlay.slide-up [data-alt-dialog][open] {</mark>
+<mark>    opacity: 1;</mark>
+<mark>    transform: translateY(0);</mark>
+<mark>  }</mark>
+
+<mark>  @starting-style {</mark>
+<mark>    img-alt-overlay.slide-up [data-alt-dialog][open] {</mark>
+<mark>      opacity: 0;</mark>
+<mark>      transform: translateY(100%);</mark>
+<mark>    }</mark>
+<mark>  }</mark>
+<mark>}</mark>
+&lt;/style&gt;
+
+<mark>&lt;img-alt-overlay id=&quot;slide-up&quot; class=&quot;site-style slide-up&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;A red bicycle with a basket stands beside a blue wall.&quot;
+    loading=&quot;lazy&quot;
+  /&gt;
+<mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<img-alt-overlay
+									id="slide-up"
+									class="site-style slide-up"
+								>
+									<img
+										src="../examples/assets/bicycle.svg"
+										width="640"
+										height="360"
+										alt="A red bicycle with a basket stands beside a blue wall."
+										loading="lazy"
+									/>
+								</img-alt-overlay>
+							</div>
+						</tabbed-interface>
+					</div>
+				</section>
 			</section>
 			<section class="demo-section" id="leave-decorative-images-alone">
 				<h2>Leave decorative images alone</h2>
-				<p>
+				<p id="leave-decorative-images-alone-example">
 					Empty alt text is intentional for decorative images, so no
 					button appears. Missing alt text also produces no button,
 					but authors still need to supply an appropriate alternative
 					or mark the image decorative.
 				</p>
-				<div
-					class="code-demo-pair"
-					id="leave-decorative-images-alone-example"
-				>
+
+				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
@@ -572,31 +678,40 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Leave decorative images alone code 9"
 								tabindex="0"
-							><code><mark>&lt;img-alt-overlay&gt;</mark>
-  &lt;img src="bicycle.svg" width="640"
-    height="360" alt=""&gt;
+								aria-label="Leave decorative images alone code 9"
+								data-language="html"
+							><code><mark>&lt;img-alt-overlay id=&quot;decorative&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;&quot;
+    loading=&quot;lazy&quot;
+  /&gt;
 <mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<img-alt-overlay id="decorative">
 								<img
-									src="./bicycle.svg"
+									src="../examples/assets/bicycle.svg"
 									width="640"
 									height="360"
 									alt=""
 									loading="lazy"
 								/>
 							</img-alt-overlay>
+							<div hidden="" id="missing">
+								<img-alt-overlay
+									><img
+										src="../examples/assets/bicycle.svg"
+										width="640"
+										height="360"
+								/></img-alt-overlay>
+							</div>
 						</div>
 					</tabbed-interface>
-				</div>
-				<div hidden id="missing">
-					<img-alt-overlay
-						><img src="./bicycle.svg" width="640" height="360"
-					/></img-alt-overlay>
 				</div>
 			</section>
 			<section
@@ -604,17 +719,25 @@
 				id="loading-failure-and-long-descriptions"
 			>
 				<h2>Loading, failure, and long descriptions</h2>
-				<p>
+				<p id="loading-failure-and-long-descriptions-example">
 					Nothing hides the image while JavaScript loads. Disable
 					JavaScript or block the module request to check the native
 					fallback. The component doesn’t fetch images, change loading
 					hints, or depend on image load. Long descriptions wrap and
 					scroll inside the dialog.
 				</p>
-				<div
-					class="code-demo-pair"
-					id="loading-failure-and-long-descriptions-example"
-				>
+				<p>
+					Invalid configuration emits
+					<code>img-alt-overlay:error</code> and leaves authored
+					markup alone. See the
+					<a
+						href="https://aarongustafson.github.io/img-alt-overlay/demo/esm.html"
+						>versioned CDN example</a
+					>
+					for class-only imports.
+				</p>
+
+				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
@@ -624,12 +747,17 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Loading, failure, and long descriptions code 10"
 								tabindex="0"
-							><code><mark>&lt;img-alt-overlay&gt;</mark>
-  &lt;img src="missing-image.svg" width="640"
-    height="360"
-    alt="A red bicycle with a basket. The front wheel points slightly to the left; a blue wall fills the background."&gt;
+								aria-label="Loading, failure, and long descriptions code 10"
+								data-language="html"
+							><code><mark>&lt;img-alt-overlay id=&quot;broken&quot;&gt;</mark>
+  &lt;img
+    src=&quot;./missing-image.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;A red bicycle with a basket. The front wheel points slightly to the left; a blue wall fills the background.&quot;
+    loading=&quot;lazy&quot;
+  /&gt;
 <mark>&lt;/img-alt-overlay&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
@@ -646,13 +774,6 @@
 						</div>
 					</tabbed-interface>
 				</div>
-				<p>
-					Invalid configuration emits
-					<code>img-alt-overlay:error</code> and leaves authored
-					markup alone. See the
-					<a href="./esm.html">versioned CDN example</a>
-					for class-only imports.
-				</p>
 			</section>
 		</main>
 		<footer>
@@ -665,6 +786,8 @@
 				>.
 			</p>
 		</footer>
+		<script type="module" src="../define.js"></script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

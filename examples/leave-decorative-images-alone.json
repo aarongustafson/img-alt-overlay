@@ -1,0 +1,21 @@
+{
+	"id": "leave-decorative-images-alone",
+	"title": "Leave decorative images alone",
+	"description": "leave-decorative-images-alone/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Leave decorative images alone code 9",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "leave-decorative-images-alone/live.html"
+	},
+	"sources": [
+		{
+			"file": "leave-decorative-images-alone/live.html",
+			"language": "html",
+			"include": ["L1-L9"]
+		}
+	]
+}

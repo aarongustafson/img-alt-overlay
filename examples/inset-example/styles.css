@@ -1,0 +1,10 @@
+img-alt-overlay.repositioned {
+	--img-alt-button-inset-block-start: auto;
+	--img-alt-button-inset-block-end: 0.75rem;
+	--img-alt-button-inset-inline-start: 0.75rem;
+	--img-alt-button-inset-inline-end: auto;
+	--img-alt-overlay-inset-block-start: 0.75rem;
+	--img-alt-overlay-inset-block-end: 4rem;
+	--img-alt-overlay-inset-inline-start: 0.75rem;
+	--img-alt-overlay-inset-inline-end: 0.75rem;
+}

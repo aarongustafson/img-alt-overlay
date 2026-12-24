@@ -1,0 +1,20 @@
+{
+	"id": "start-with-an-image",
+	"title": "Start with an image",
+	"description": "start-with-an-image/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Start with an image code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "start-with-an-image/live.html"
+	},
+	"sources": [
+		{
+			"file": "start-with-an-image/live.html",
+			"language": "html"
+		}
+	]
+}

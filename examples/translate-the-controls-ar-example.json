@@ -1,0 +1,20 @@
+{
+	"id": "translate-the-controls-ar-example",
+	"title": "Arabic controls",
+	"description": "translate-the-controls-ar-example/description.html",
+	"lang": "ar",
+	"dir": "ltr",
+	"labels": {
+		"code": "مثال الشيفرة",
+		"live": "مثال تفاعلي"
+	},
+	"live": {
+		"html": "translate-the-controls-ar-example/live.html"
+	},
+	"sources": [
+		{
+			"file": "translate-the-controls-ar-example/live.html",
+			"language": "html"
+		}
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"id": "inset-example",
+	"title": "Set all four logical insets",
+	"description": "inset-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Theme the overlay code 6",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "inset-example/live.html",
+		"styles": ["inset-example/styles.css"]
+	},
+	"sources": [
+		{
+			"file": "inset-example/styles.css",
+			"language": "css",
+			"highlight": ["L1-L10"]
+		},
+		{
+			"file": "inset-example/live.html",
+			"language": "html"
+		}
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"id": "site-style-example",
+	"title": "Match the website overlay",
+	"description": "site-style-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Theme the overlay code 7",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "site-style-example/live.html",
+		"styles": ["site-style-example/styles.css"]
+	},
+	"sources": [
+		{
+			"file": "site-style-example/styles.css",
+			"language": "css",
+			"highlight": ["L1-L12"]
+		},
+		{
+			"file": "site-style-example/live.html",
+			"language": "html"
+		}
+	]
+}

@@ -1,0 +1,25 @@
+{
+	"id": "import-and-register-the-class",
+	"title": "Import and register the class",
+	"description": "import-and-register-the-class/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Import and register the class code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "import-and-register-the-class/live.html"
+	},
+	"storybook": false,
+	"sources": [
+		{
+			"file": "import-and-register-the-class/registration.html",
+			"language": "javascript"
+		},
+		{
+			"file": "import-and-register-the-class/live.html",
+			"language": "html"
+		}
+	]
+}
