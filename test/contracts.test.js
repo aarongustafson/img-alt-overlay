@@ -47,7 +47,7 @@ describe('package contracts', () => {
 	});
 
 	it('publishes the declared public files and keeps the optional stylesheet exported', () => {
-		const packed = JSON.parse(
+		const packResult = JSON.parse(
 			execFileSync(
 				'npm',
 				['pack', '--dry-run', '--json', '--ignore-scripts'],
@@ -55,9 +55,17 @@ describe('package contracts', () => {
 					encoding: 'utf8',
 				},
 			),
-		)[0];
+		);
+		const packages = Array.isArray(packResult)
+			? packResult
+			: Object.values(packResult);
+		expect(packages).toHaveLength(1);
+		const [packed] = packages;
 		expect(packed.files.map((file) => file.path).sort()).toEqual(
-			[...pkg.files, 'package.json', 'examples/README.md'].sort(),
+			[...pkg.files, 'package.json'].sort(),
+		);
+		expect(packed.files.map((file) => file.path)).toContain(
+			'examples/README.md',
 		);
 		expect(pkg.exports['./img-alt-overlay.css']).toBe(
 			'./img-alt-overlay.css',
