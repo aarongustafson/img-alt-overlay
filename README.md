@@ -20,10 +20,10 @@ while open.
 ## Try it
 
 See the [live demos](https://aarongustafson.github.io/img-alt-overlay/demo/),
-or run them from a checkout:
+or run them from a checkout after following
+[the development setup](CONTRIBUTING.md#development-setup):
 
 ```sh
-npm ci
 node scripts/serve.js
 ```
 
@@ -419,6 +419,9 @@ needed before release.
 
 ## Development
 
+Follow [the development setup](CONTRIBUTING.md#development-setup) for the
+required Node.js/npm versions and a clean dependency install.
+
 Edit the walkthrough in [examples/](./examples/) and run
 `npm run examples:build` to regenerate the demos and published
 [example catalog](./examples/catalog.json). Don’t edit generated demo HTML or
@@ -442,7 +445,6 @@ Failed tests retain traces in `test-results/`, uploaded as
 network data, so review their contents before sharing.
 
 ```sh
-npm ci
 npm run test:run
 npm run test:types
 npx playwright install --with-deps chromium firefox webkit
